@@ -1,38 +1,38 @@
 # PixelPress
 
-Release candidate v2 (local, not published yet)
-
-Lokales Browser-Tool zur Bildkomprimierung, Formatkonvertierung, ZIP- und PDF-Erstellung.
+Release candidate v2.1 – lokales Browser-Tool für Bildkomprimierung, Formatkonvertierung, Größenänderung, Umbenennung sowie ZIP- und PDF-Export.
 
 ## Lokal starten
 
-Im Projektordner einen lokalen Webserver starten:
+In PowerShell im Projektordner:
 
 ```powershell
-python -m http.server 8765 --bind 127.0.0.1
+npm install
+npm run build
+python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-Dann `http://localhost:8765/` (Englisch) bzw. `http://localhost:8765/de/` (Deutsch) aufrufen. Es werden keine Bilder an einen Server übertragen.
+http://localhost:8765/ ist Englisch, /de/, /fr/ und /es/ sind weitere Sprachversionen. Die Originaldateien bleiben auf dem Gerät. Wenn npm nicht verfügbar ist, ermöglicht `node scripts/build.cjs --without-heic` einen lokalen Testbuild ohne HEIC-Bibliothek. HEIC ist dann nur in Browsern mit nativem Decoder verfügbar.
 
 ## Deployment
 
-Statische Website; kein Build-Schritt auf Vercel und keine zusätzlichen Laufzeit-Abhängigkeiten. `index.html` ist die englische Startseite. Die deutschen Seiten liegen unter `de/`.
+- Vercel erhält die statische Ausgabe aus `dist/`. `vercel.json` definiert Installation, Build und Ausgabeordner. Die einzige npm-Abhängigkeit ist die fest versionierte HEIC-Bibliothek `heic-to`, die lokal mit ausgeliefert wird. Sie wird erst bei Bedarf geladen.
+- Der Feature-Branch erzeugt eine Preview, die Produktion bleibt bis zum Merge unverändert.
+- Webseiten werden aus `scripts/build_pages.py` generiert; nach Textänderungen `python scripts/build_pages.py` ausführen und die erzeugten HTML-Dateien committen.
+- Bei Domainwechsel BASE im Generator ändern (Canonical, hreflang, Sitemap) und Seiten neu generieren.
+- Die PWA speichert öffentliche App-Ressourcen für Offline-Nutzung. Bei Änderung der App die Cache-Version in sw.js erhöhen. Kein Bild, Dateiname oder Export wird gecacht.
+- Analytics bleibt deaktiviert. `assets/config.js` und `assets/privacy.js` bereiten eine optionale, zustimmungsbasierte Integration vor; vor Aktivierung Anbieter, Datenverarbeitung und Einwilligung prüfen.
+- Impressum und Datenschutzerklärung sind Entwürfe. Betreiberangaben, konkrete Hosting- und Datenverarbeitungsdetails sowie rechtliche Prüfung müssen vor Veröffentlichung ergänzt werden.
 
-## Änderungen
-
-- HTML-Seiten werden aus `scripts/build_pages.py` generiert; nach Textänderungen `python scripts/build_pages.py` ausführen.
-- `assets/styles.css`: gemeinsames responsives Design.
-- `assets/app.js` und `assets/exports.js`: Browser-Funktionen und Exportlogik.
-- `assets/privacy.js` und `assets/config.js`: Datenschutzeinstellungen. Aktuell kein Tracking und keine Consent-Speicherung; kein Analytics-Account oder Script aktivieren.
-- Impressum und Datenschutzerklärung sind ausdrücklich Entwürfe. Betreiberangaben, konkrete Hosting- und Datenverarbeitungsdetails sowie rechtliche Prüfung müssen vor dem öffentlichen Release ergänzt werden. Änderungen hierfür im Generator pflegen, danach Seiten neu erzeugen.
-- Bei Domainwechsel die Konstante BASE in `scripts/build_pages.py` ändern und Seiten neu generieren (Canonical, hreflang, Sitemap).
-
-## Checks
+## Prüfungen
 
 ```powershell
 python scripts/build_pages.py
 python scripts/check.py
-node scripts/check-exports.cjs
+npm test
+npm run build
 ```
 
-Vor Produktion: Rechtstexte fertigstellen sowie Funktionstests im echten Browser und auf Mobilgeräten ausführen. Analytics bleibt ausgeschaltet, bis Betreiber und konkrete Verarbeitung rechtlich geprüft sind.
+Manuelle Release-Prüfung: verschiedene Bilder, Zielgröße mit und ohne Größenreduktion, HEIC eines Smartphones, Stapelumbenennung mit ZIP, PDF (inkl. HEIC), Desktop- und Mobilansicht, Theme, alle Sprachen, PWA-Installation und Offline-Start. Rechtsangaben vervollständigen. Kein Bild-Upload, kein Tracking. 
+
+Für kommerzielle Nutzung Hosting-Tarif und rechtliche Anforderungen gesondert prüfen.

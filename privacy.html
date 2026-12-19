@@ -10,6 +10,8 @@
 <link rel="canonical" href="https://pixelpress-ebon.vercel.app/privacy.html">
 <link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/privacy.html">
 <link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/de/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://pixelpress-ebon.vercel.app/fr/privacy.html">
+<link rel="alternate" hreflang="es" href="https://pixelpress-ebon.vercel.app/es/privacy.html">
 <link rel="alternate" hreflang="x-default" href="https://pixelpress-ebon.vercel.app/privacy.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Privacy notice – PixelPress">
@@ -20,6 +22,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<script src="/assets/theme.js"></script>
+<script defer src="/assets/pwa.js"></script>
 <script defer src="/assets/config.js"></script>
 <script defer src="/assets/privacy.js"></script>
 </head>
@@ -28,14 +34,16 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/"><span class="logo" aria-hidden="true">p</span><span>pixelpress</span></a>
 <div class="header-actions"><span class="private-badge"><span aria-hidden="true">●</span> Local processing</span>
-<nav class="language" aria-label="Language"><a href="/privacy.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="/de/privacy.html" lang="de" hreflang="de" >DE</a></nav></div>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">☾</button>
+<nav class="language" aria-label="Language"><a href="/privacy.html" lang="en" hreflang="en" aria-current=page>EN</a><a href="/de/privacy.html" lang="de" hreflang="de" >DE</a><a href="/fr/privacy.html" lang="fr" hreflang="fr" >FR</a><a href="/es/privacy.html" lang="es" hreflang="es" >ES</a></nav></div>
 </div></header><main class="main legal" id="main"><h1>Privacy notice</h1><p class="draft">Draft, not a final legal notice. Missing details must be completed and reviewed before release.</p><h2>Controller and contact</h2><p>[Operator name, address, email]</p>
 <h2>Local file processing</h2><p>Files you select are processed in your browser; the app does not upload image contents or filenames. Processing results are held in browser memory until cleared or the page is closed.</p>
 <h2>Hosting</h2><p>The site is delivered through Vercel. Connection data such as IP addresses, request times and device/browser details may be processed for delivery and security. Confirm the applicable provider details, retention, legal basis, recipients and safeguards for international transfers before publication.</p>
 <h2>Cookies and browser storage</h2><p>The tools do not require tracking cookies. Language versions have separate URLs. If optional analytics is configured, your choice is stored locally so it can be respected; you can change or withdraw it using Privacy settings.</p>
+<h2>Display and offline use</h2><p>An explicitly chosen theme is remembered on this device. The installed app may store public application files for offline use, never images, filenames or exported documents.</p>
 <h2>Optional analytics</h2><p>Analytics is disabled in this draft configuration. If Vercel Web Analytics is activated, it must only load after consent. It measures page views and technical visit information; image files and filenames are not included. Complete the provider and data processing details before activation.</p>
 <h2>Your rights</h2><p>Depending on the circumstances, GDPR rights include access, correction, erasure, restriction, portability, objection, withdrawal of consent and a complaint to a competent supervisory authority. Add the controller contact and relevant authority details.</p><a href="/">Back to the tool</a></main>
-<footer class="footer"><div><strong>pixelpress</strong><span>Private image tools.</span></div><nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/imprint.html">Legal notice</a><button type="button" class="text-button" data-privacy-settings>Privacy settings</button></nav></footer>
+<footer class="footer"><div><strong>pixelpress</strong><span>Private image tools.</span></div><nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/imprint.html">Legal notice</a><button type="button" class="text-button" data-privacy-settings>Privacy settings</button><button type="button" class="text-button" id="installApp" hidden>Install app</button></nav></footer>
 <dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
 <h2 id="privacyTitle">Privacy settings</h2><p id="privacyDescription"></p>
 <div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">Reject optional analytics</button><button type="button" class="secondary" id="allowAnalytics">Allow optional analytics</button><button type="button" class="text-button" id="closePrivacy">Close</button></div>

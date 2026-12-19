@@ -1,6 +1,6 @@
 (() => {
-  const de = document.documentElement.lang === "de";
-  const t = (en, german) => de ? german : en;
+  const locale = document.documentElement.lang;
+  const t = (en, german, french, spanish) => ({en,de:german,fr:french,es:spanish}[locale] || en);
   const key = "pixelpress-privacy-v1";
   const config = window.PIXELPRESS_CONFIG || {};
   const path = config.analyticsScriptPath || "";
@@ -19,8 +19,8 @@
   }
   function refresh() {
     document.getElementById("privacyDescription").textContent = enabled
-      ? t("Optional visit statistics are off until you agree. No advertising cookies or file contents are sent. Current choice: ", "Optionale Besuchsstatistiken sind bis zur Einwilligung ausgeschaltet. Keine Werbe-Cookies oder Dateiinhalte werden übermittelt. Aktuelle Auswahl: ") + (choice === "yes" ? t("allowed","erlaubt") : choice === "no" ? t("rejected","abgelehnt") : t("not decided","nicht entschieden"))
-      : t("Analytics is currently disabled. No optional tracking is loaded, and no consent storage is needed.", "Analytics ist derzeit deaktiviert. Es wird kein optionales Tracking geladen und keine Einwilligung gespeichert.");
+      ? t("Optional visit statistics are off until you agree. No advertising cookies or file contents are sent. Current choice: ", "Optionale Besuchsstatistiken sind bis zur Einwilligung ausgeschaltet. Keine Werbe-Cookies oder Dateiinhalte werden übermittelt. Aktuelle Auswahl: ","Les statistiques facultatives sont désactivées tant que vous n’acceptez pas. Aucun cookie publicitaire ni contenu de fichier. Choix actuel : ","Las estadísticas opcionales están desactivadas hasta que aceptes. No se envían cookies publicitarias ni archivos. Elección actual: ") + (choice === "yes" ? t("allowed","erlaubt","accepté","permitido") : choice === "no" ? t("rejected","abgelehnt","refusé","rechazado") : t("not decided","nicht entschieden","non décidé","sin decidir"))
+      : t("Analytics is currently disabled. No optional tracking is loaded, and no consent storage is needed.", "Analytics ist derzeit deaktiviert. Es wird kein optionales Tracking geladen und keine Einwilligung gespeichert.","Les statistiques sont désactivées. Aucun suivi facultatif ni stockage du consentement.","Las estadísticas están desactivadas. No se carga seguimiento opcional ni se guarda consentimiento.");
     document.getElementById("allowAnalytics").hidden = !enabled;
     document.getElementById("rejectAnalytics").hidden = !enabled;
     banner.hidden = !enabled || choice !== null;

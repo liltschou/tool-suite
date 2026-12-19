@@ -10,6 +10,8 @@
 <link rel="canonical" href="https://pixelpress-ebon.vercel.app/imprint.html">
 <link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/imprint.html">
 <link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/de/imprint.html">
+<link rel="alternate" hreflang="fr" href="https://pixelpress-ebon.vercel.app/fr/imprint.html">
+<link rel="alternate" hreflang="es" href="https://pixelpress-ebon.vercel.app/es/imprint.html">
 <link rel="alternate" hreflang="x-default" href="https://pixelpress-ebon.vercel.app/imprint.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Legal notice – PixelPress">
@@ -20,6 +22,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<script src="/assets/theme.js"></script>
+<script defer src="/assets/pwa.js"></script>
 <script defer src="/assets/config.js"></script>
 <script defer src="/assets/privacy.js"></script>
 </head>
@@ -28,9 +34,10 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/"><span class="logo" aria-hidden="true">p</span><span>pixelpress</span></a>
 <div class="header-actions"><span class="private-badge"><span aria-hidden="true">●</span> Local processing</span>
-<nav class="language" aria-label="Language"><a href="/imprint.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="/de/imprint.html" lang="de" hreflang="de" >DE</a></nav></div>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">☾</button>
+<nav class="language" aria-label="Language"><a href="/imprint.html" lang="en" hreflang="en" aria-current=page>EN</a><a href="/de/imprint.html" lang="de" hreflang="de" >DE</a><a href="/fr/imprint.html" lang="fr" hreflang="fr" >FR</a><a href="/es/imprint.html" lang="es" hreflang="es" >ES</a></nav></div>
 </div></header><main class="main legal" id="main"><h1>Legal notice</h1><p class="draft">Draft, not a final legal notice. Missing details must be completed and reviewed before release.</p><h2>Service provider</h2><p>[Full name or company name]<br>[Street and house number]<br>[Postal code, city and country]</p><p>Email: [Public contact email]</p><p>Add applicable legal form, representation, register and VAT details, if required.</p><a href="/">Back to the tool</a></main>
-<footer class="footer"><div><strong>pixelpress</strong><span>Private image tools.</span></div><nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/imprint.html">Legal notice</a><button type="button" class="text-button" data-privacy-settings>Privacy settings</button></nav></footer>
+<footer class="footer"><div><strong>pixelpress</strong><span>Private image tools.</span></div><nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/imprint.html">Legal notice</a><button type="button" class="text-button" data-privacy-settings>Privacy settings</button><button type="button" class="text-button" id="installApp" hidden>Install app</button></nav></footer>
 <dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
 <h2 id="privacyTitle">Privacy settings</h2><p id="privacyDescription"></p>
 <div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">Reject optional analytics</button><button type="button" class="secondary" id="allowAnalytics">Allow optional analytics</button><button type="button" class="text-button" id="closePrivacy">Close</button></div>

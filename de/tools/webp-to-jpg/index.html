@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebP in JPG umwandeln - PixelPress</title>
+<meta name="description" content="Konvertiere WebP-Bilder für kompatiblere Dateien in JPEG. Transparente Pixel werden weiß.">
+<meta name="theme-color" content="#f6f7fb">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pixelpress-ebon.vercel.app/de/tools/webp-to-jpg/">
+<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/tools/webp-to-jpg/">
+<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/de/tools/webp-to-jpg/">
+<link rel="alternate" hreflang="fr" href="https://pixelpress-ebon.vercel.app/fr/tools/webp-to-jpg/">
+<link rel="alternate" hreflang="es" href="https://pixelpress-ebon.vercel.app/es/tools/webp-to-jpg/">
+<link rel="alternate" hreflang="x-default" href="https://pixelpress-ebon.vercel.app/tools/webp-to-jpg/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WebP in JPG umwandeln - PixelPress">
+<meta property="og:description" content="Konvertiere WebP-Bilder für kompatiblere Dateien in JPEG. Transparente Pixel werden weiß.">
+<meta property="og:url" content="https://pixelpress-ebon.vercel.app/de/tools/webp-to-jpg/">
+<meta property="og:site_name" content="PixelPress">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<script src="/assets/theme.js"></script>
+<script defer src="/assets/pwa.js"></script>
+<script defer src="/assets/config.js"></script>
+<script defer src="/assets/privacy.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Zum Inhalt springen</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="/de/"><span class="logo" aria-hidden="true">p</span><span>pixelpress</span></a>
+<div class="header-actions"><span class="private-badge"><span aria-hidden="true">●</span> Lokale Verarbeitung</span>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Dunkelmodus umschalten" aria-pressed="false">☾</button>
+<nav class="language" aria-label="Sprache"><a href="/tools/webp-to-jpg/" lang="en" hreflang="en" >EN</a><a href="/de/tools/webp-to-jpg/" lang="de" hreflang="de" aria-current=page>DE</a><a href="/fr/tools/webp-to-jpg/" lang="fr" hreflang="fr" >FR</a><a href="/es/tools/webp-to-jpg/" lang="es" hreflang="es" >ES</a></nav></div>
+</div></header>
+<main id="main" class="main" data-preset="webp-to-jpg">
+<section class="intro"><h1>WebP in JPG umwandeln</h1><p>Konvertiere WebP-Bilder für kompatiblere Dateien in JPEG. Transparente Pixel werden weiß.</p></section>
+<div class="workspace"><div class="workspace-left">
+<section class="drop card" id="drop" aria-labelledby="dropTitle">
+<div class="upload-mark" aria-hidden="true">↑</div><h2 id="dropTitle">Bilder hier ablegen</h2>
+<p>Dateien hineinziehen, auswählen oder einen Ordner importieren.</p>
+<div class="upload-buttons"><button class="primary" id="choose" type="button">Bilder auswählen</button><button class="secondary" id="chooseFolder" type="button">Ordner auswählen</button></div>
+<input id="files" type="file" accept=".jpg,.jpeg,.png,.webp,.avif,.bmp,.heic,.heif,image/*" multiple hidden><input id="folderFiles" type="file" webkitdirectory multiple hidden>
+<small>JPG · PNG · WebP · AVIF · BMP · HEIC · bis 40 MB pro Bild</small>
+<p class="note">Der Ordnerimport umfasst Unterordner. Exporte enthalten nur unterstützte Bilder.</p>
+</section>
+<section class="queue" aria-labelledby="queueTitle"><div class="section-title"><h2 id="queueTitle">Deine Bilder <span class="count" id="count">0</span></h2><button id="clear" class="text-button">Alle entfernen</button></div>
+<div class="queue-actions"><button id="selectAll" class="text-button">Alle markieren</button><button id="selectNone" class="text-button">Keine markieren</button><button id="sortNames" class="text-button">Nach Name sortieren</button></div>
+<details class="rename-panel card"><summary>Stapelweise umbenennen</summary><div class="field"><label for="renameMode">Namensmuster</label><select id="renameMode"><option value="keep">Originalnamen behalten</option><option value="prefix">Präfix + Originalname</option><option value="sequence">Präfix + laufende Nummer</option></select></div><div class="field-grid"><div class="field"><label for="renamePrefix">Präfix</label><input id="renamePrefix" value="image" maxlength="100"></div><div class="field"><label for="renameStart">Startnummer</label><input type="number" id="renameStart" min="0" max="999999" value="1"></div></div><button id="applyRename" class="secondary wide">Namen anwenden</button><small>Namen ändern sich nur beim Download; Originaldateien und Ordnerstruktur bleiben erhalten. Zeilen am Griff ziehen, um sie zu sortieren.</small></details>
+<div id="list"></div><div id="summary" class="notice" hidden></div><div id="message" role="status" aria-live="polite"></div><section id="downloadReady" class="notice" hidden></section>
+</section>
+</div><div class="workspace-right"><section class="settings card" aria-labelledby="settingsTitle"><h2 id="settingsTitle">Komprimierung &amp; Konvertierung</h2>
+<div class="field"><label for="format">Ausgabeformat</label><select id="format"><option value="image/webp">WebP · empfohlen</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+<div class="field"><label for="quality">Qualität <output id="qvalue" for="quality">80%</output></label><input id="quality" type="range" min="10" max="100" value="80"><small id="qhint"></small></div>
+<div class="field" id="presetDimensions"><label for="size">Maximale Kantenlänge</label><select id="size"><option value="0">Originalgröße behalten</option><option value="2560">2560 px</option><option value="1920">1920 px · Full HD</option><option value="1280">1280 px</option><option value="800">800 px</option></select><small>Seitenverhältnis bleibt erhalten. Kein Hochskalieren.</small></div>
+<div class="field"><label for="dimensionMode">Bildabmessungen</label><select id="dimensionMode"><option value="preset">Maximale Kante</option><option value="custom">Eigene Breite / Höhe</option></select></div>
+<div id="customDimensions" hidden><div class="field-grid"><div class="field"><label for="customWidth">Breite (px)</label><input id="customWidth" type="number" min="1" max="12000" placeholder="Auto"></div><div class="field"><label for="customHeight">Höhe (px)</label><input id="customHeight" type="number" min="1" max="12000" placeholder="Auto"></div></div><label class="check-line"><input id="keepRatio" type="checkbox" checked>Seitenverhältnis erhalten (in Maße einpassen)</label><label class="check-line"><input id="allowUpscale" type="checkbox">Hochskalieren erlauben</label></div>
+<div class="field"><label for="targetKB">Maximale Dateigröße (KB)</label><input id="targetKB" type="number" min="1" max="40960" placeholder="Optional, z. B. 500"><small>Zuerst wird die Qualität reduziert. Ergebnisse werden gegen die tatsächliche Dateigröße geprüft.</small><label class="check-line"><input id="targetShrink" type="checkbox" checked>Bei Bedarf Maße verkleinern</label></div>
+<button id="run" class="primary wide" disabled>Bilder komprimieren →</button>
+<p class="note">Bilder bleiben auf deinem Gerät. Keine Uploads.</p></section>
+<section class="exports card" aria-labelledby="exportTitle"><h2 id="exportTitle">Export &amp; Download</h2>
+<h3>ZIP</h3><div class="field"><label for="zipMode">ZIP-Inhalt</label><select id="zipMode"><option value="results">Ergebnisse, sonst Originalbilder</option><option value="originals">Nur Originalbilder</option><option value="renamed">Originalbilder mit neuen Namen</option></select><small>Alle geladenen Bilder; Ordnerstruktur und Namen bleiben erhalten.</small></div>
+<button id="zip" class="secondary wide" disabled>ZIP herunterladen</button>
+<hr><h3>PDF</h3><div class="pdf-fields"><div class="field"><label for="pdfLayout">Bilder pro A4-Seite</label><select id="pdfLayout"><option>1</option><option>2</option><option>4</option><option>6</option><option>9</option></select></div><div class="field"><label for="pdfOrientation">Ausrichtung</label><select id="pdfOrientation"><option value="portrait">Hochformat</option><option value="landscape">Querformat</option></select></div><div class="field"><label for="pdfResolution">Auflösung</label><select id="pdfResolution"><option value="150">150 dpi</option><option value="300">300 dpi</option></select></div></div>
+<small>Verwendet markierte Originalbilder in Listenreihenfolge auf weißen A4-Seiten mit 10 mm Rand.</small>
+<p id="pdfCount" class="note" aria-live="polite"></p><button class="primary wide" id="pdf" disabled>PDF herunterladen</button><button class="secondary wide" id="folderPDF" disabled>PDF je Ordner als ZIP</button><small>Jeder Ordner erhält eine PDF seiner direkt enthaltenen, markierten Bilder.</small></section>
+</div></div>
+<section class="explainer" aria-labelledby="howTitle"><h2 id="howTitle">So optimierst du Bilder</h2><div class="feature-grid"><article><h3>Komprimieren &amp; verkleinern</h3><p>Wähle WebP oder JPG für einstellbare Kompression oder reduziere die Kantenlänge. PNG wird verlustfrei kodiert und kann größer werden.</p></article><article><h3>Bildformate konvertieren</h3><p>Konvertiere kompatible JPG-, PNG-, WebP-, AVIF- oder BMP-Dateien zu WebP, JPG oder PNG. AVIF ist browserabhängig. JPG erhält einen weißen Hintergrund.</p></article><article><h3>Stapelweise organisieren und exportieren</h3><p>Ordner importieren, Bilder sortieren oder markieren, Ergebnisse vergleichen und als ZIP oder PDF exportieren. Beim Neukodieren werden Metadaten entfernt; Originale bleiben unverändert.</p></article></div>
+<p class="note">HEIC wird lokal mit einem optionalen Decoder gelesen. Animierte Bilder werden nicht unterstützt; große Stapel hängen vom Gerätespeicher ab.</p></section>
+<section class="explainer"><h2>Bildwerkzeuge</h2><nav class="tool-links"><a href="/de/tools/compress/">Bilder online komprimieren</a><a href="/de/tools/resize/">Bilder online verkleinern</a><a href="/de/tools/heic-to-jpg/">HEIC in JPG umwandeln</a><a href="/de/tools/jpg-to-webp/">JPG in WebP umwandeln</a><a href="/de/tools/webp-to-jpg/">WebP in JPG umwandeln</a><a href="/de/tools/images-to-pdf/">Bilder als PDF speichern</a></nav></section></main>
+<dialog id="preview" aria-labelledby="compareTitle"><div class="dialog-title"><h2 id="compareTitle">Bilder vergleichen</h2><button class="secondary" id="close">Schließen</button></div><div class="compare"><figure><figcaption>Original</figcaption><img id="before" alt="Originalbild"></figure><figure><figcaption>Ergebnis</figcaption><img id="after" alt="Konvertiertes Bild"></figure></div></dialog>
+<script defer src="/assets/image-tools.js"></script><script defer src="/assets/heic.js"></script><script defer src="/assets/exports.js"></script><script defer src="/assets/app.js"></script>
+
+<footer class="footer"><div><strong>pixelpress</strong><span>Private Bildwerkzeuge.</span></div><nav aria-label="Rechtliches"><a href="/de/privacy.html">Datenschutz</a><a href="/de/imprint.html">Impressum</a><button type="button" class="text-button" data-privacy-settings>Datenschutzeinstellungen</button><button type="button" class="text-button" id="installApp" hidden>App installieren</button></nav></footer>
+<dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
+<h2 id="privacyTitle">Datenschutzeinstellungen</h2><p id="privacyDescription"></p>
+<div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">Optionale Analyse ablehnen</button><button type="button" class="secondary" id="allowAnalytics">Optionale Analyse erlauben</button><button type="button" class="text-button" id="closePrivacy">Schließen</button></div>
+<a href="/de/privacy.html">Datenschutzhinweise lesen</a></dialog>
+<section id="consentBanner" class="consent-banner" hidden aria-labelledby="consentTitle"><div><h2 id="consentTitle">Optionale Webanalyse</h2><p>Wir möchten Besuche messen, um die Website zu verbessern. Bildinhalte und Dateinamen werden nicht übertragen. Alle Werkzeuge bleiben auch bei Ablehnung verfügbar.</p><a href="/de/privacy.html">Datenschutzhinweise</a></div><div class="consent-actions"><button class="secondary" id="bannerReject">Ablehnen</button><button class="secondary" id="bannerAccept">Analyse erlauben</button></div></section>
+</body></html>
