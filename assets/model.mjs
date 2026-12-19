@@ -47,3 +47,24 @@ export class History{
  redo(state){if(!this.future.length)return null;this.past.push(clone(state));return this.future.pop()}
  clear(){this.past=[];this.future=[]}
 }
+export function parsePageRange(input,total){
+ if(!Number.isInteger(total)||total<1)throw Error("No pages");
+ const found=new Set();
+ for(const token of String(input).trim().split(",")){
+  const match=token.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+  if(!match)throw Error("Invalid page range");
+  const a=Number(match[1]),b=match[2]?Number(match[2]):a;
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<1||b<a||b>total)throw Error("Page out of range");
+  for(let n=a;n<=b;n++)found.add(n);
+ }
+ return [...found].sort((a,b)=>a-b);
+}
+export function stampObject(page,text,{size=12,position="bottom",color="#34465c",opacity=1,bold=false}={}){
+ const r=rotation(page.rotation),frame=frameSize(page.width,page.height,r);
+ const margin=Math.min(24,frame.width*.04,frame.height*.04);
+ const w=Math.max(5,frame.width-2*margin),fontSize=clamp(Math.min(size,Math.max(1,w-4)/(Math.max(1,Array.from(text).length)*.67)),Math.min(3,size),size),h=Math.min(frame.height-2*margin,Math.max(5,fontSize*1.55+5));
+ const x=margin,y=position==="center"?(frame.height-h)/2:position==="top"?margin:frame.height-margin-h;
+ const corners=[inversePoint(x,y,page.width,page.height,r),inversePoint(x+w,y+h,page.width,page.height,r)];
+ const box=normalizedBox(corners[0],corners[1],1);
+ return fitObject({id:uid("object"),type:"text",...box,turn:rotation(-r),text,font:"sans",fontSize,color,opacity,bold,italic:false,underline:false,align:position==="bottomLeft"?"left":position==="bottomRight"?"right":"center"},page);
+}

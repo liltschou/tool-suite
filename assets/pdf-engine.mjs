@@ -69,7 +69,7 @@ export async function createPDF(pages,sources,assets,progress=()=>{}){
      const key=fontKey(o);if(!fonts.has(key))fonts.set(key,await out.embedFont(StandardFonts[key]||StandardFonts.Helvetica));font=fonts.get(key);
      const measure=document.createElement("canvas").getContext("2d");lines=textLayout(measure,o);
      for(const line of lines){font.encodeText(line.text);if(font.widthOfTextAtSize(line.text,o.fontSize)>o.w-2)throw Error("Text outside box")}
-     native=!o.underline;
+     native=!o.underline&&!o.turn;
     }catch{}
     if(native){
      if(o.type==="replace")await drawRaster({...o,text:"",opacity:1});

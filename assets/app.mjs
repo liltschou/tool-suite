@@ -1,4 +1,4 @@
-import {clamp,clone,uid,makePage,duplicatePage,moveSelected,movePage,rotation,frameSize,inversePoint,normalizedBox,fitObject,objectAt,drawPathToObject,exportName,History} from "./model.mjs";
+import {clamp,clone,uid,makePage,duplicatePage,moveSelected,movePage,rotation,frameSize,inversePoint,normalizedBox,fitObject,objectAt,drawPathToObject,exportName,History,parsePageRange,stampObject} from "./model.mjs";
 import {renderOverlay,drawObject,textLines,fontString} from "./drawing.mjs";
 import {readSource,viewInfo,renderPage,textHit,createPDF,samplePDF} from "./pdf-engine.mjs";
 import {tr,translate,language} from "./i18n.mjs";
@@ -26,7 +26,7 @@ function updateControls(){
  const p=active(),has=!!p,idx=pages.indexOf(p);
  for(const id of ["openBtn","addBtn","blankBtn","welcomeOpen","welcomeBlank","demoBtn","appendPage"])$(id).disabled=busy;
  for(const btn of document.querySelectorAll("[data-tool]"))btn.disabled=busy||!has;
- for(const id of ["signBtn","imageBtn","quickImage","quickSign","allPages","noPages","pageMenuBtn","moveUp","moveDown","duplicatePage","rotatePage","extractPage","deletePage","exportBtn","zoomOut","zoomIn","zoomFit"])$(id).disabled=busy||!has;
+ for(const id of ["signBtn","imageBtn","quickImage","quickSign","allPages","noPages","pageMenuBtn","rangePage","stampPage","moveUp","moveDown","duplicatePage","rotatePage","extractPage","deletePage","exportBtn","zoomOut","zoomIn","zoomFit"])$(id).disabled=busy||!has;
  $("prevBtn").disabled=busy||idx<=0;$("nextBtn").disabled=busy||idx<0||idx===pages.length-1;
  $("undoBtn").disabled=busy||!history.past.length;$("redoBtn").disabled=busy||!history.future.length;
  $("pageCount").textContent=pages.length;
@@ -147,6 +147,28 @@ function zoomTo(value){fitMode=false;zoom=clamp(value,.15,3);renderActive()}
 $("zoomOut").onclick=()=>zoomTo(zoom/1.2);$("zoomIn").onclick=()=>zoomTo(zoom*1.2);$("zoomFit").onclick=()=>{fitMode=true;renderActive()};
 let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(active()&&fitMode)renderActive()},120)});
 $("pageMenuBtn").onclick=()=>{$("pageMenu").hidden=!$("pageMenu").hidden};
+$("rangePage").onclick=()=>{$("rangeValue").value=[...selectedPages].map(id=>pages.findIndex(p=>p.id===id)+1).filter(n=>n>0).sort((a,b)=>a-b).join(",");$("rangeError").hidden=true;$("rangeDialog").showModal();$("rangeValue").focus()};
+$("applyRange").onclick=()=>{
+ try{const numbers=parsePageRange($("rangeValue").value,pages.length);selectedPages=new Set(numbers.map(n=>pages[n-1].id));$("rangeDialog").close();renderList();toast(numbers.length+" "+tr("pages selected.","Seiten ausgewählt."))}
+ catch(err){$("rangeError").textContent=tr("Enter valid pages between 1 and ","Gib gültige Seiten zwischen 1 und ")+pages.length+"."; $("rangeError").hidden=false}
+};
+$("stampPage").onclick=()=>{$("stampError").hidden=true;$("stampSelected").checked=selectedPages.size>0;$("stampDialog").showModal()};
+$("stampType").onchange=()=>{
+ const watermark=$("stampType").value==="watermark";
+ $("stampText").value=watermark?tr("CONFIDENTIAL","VERTRAULICH"):"{n} / {total}";$("stampStart").disabled=watermark;$("stampPattern").hidden=watermark;$("stampSize").value=watermark?"38":"12";$("stampPosition").value=watermark?"center":"bottom";$("stampOpacity").value=watermark?"24":"100";
+};
+$("applyStamp").onclick=()=>{
+ if(busy)return;const selected=$("stampSelected").checked,chosen=selected?selectedOrActive():pages;
+ const type=$("stampType").value,text=$("stampText").value.trim(),start=Number($("stampStart").value),size=Number($("stampSize").value),opacity=Number($("stampOpacity").value);
+ if(!chosen.length||!text||text.length>80||!Number.isInteger(start)||start<0||start>999999||size<6||size>100||opacity<10||opacity>100||!Number.isFinite(size)||!Number.isFinite(opacity)){
+  $("stampError").textContent=tr("Enter valid pages, text, size and opacity.","Gültige Seiten, Text, Größe und Deckkraft eingeben.");$("stampError").hidden=false;return;
+ }
+ record();chosen.forEach((p,i)=>{
+  const label=type==="number"?text.replace(/\{n\}/g,String(start+i)).replace(/\{total\}/g,String(chosen.length)):text;
+  p.objects.push(stampObject(p,label,{size,position:$("stampPosition").value,color:$("stampColor").value,opacity:opacity/100,bold:type==="watermark"}));
+ });
+ $("stampDialog").close();selectedId=null;refresh(false);toast(tr("Text added to ","Text hinzugefügt auf ")+chosen.length+" "+tr("pages.","Seiten."));
+};
 $("allPages").onclick=()=>{selectedPages=new Set(pages.map(p=>p.id));renderList()};
 $("noPages").onclick=()=>{selectedPages.clear();renderList()};
 $("moveUp").onclick=()=>{record();pages=moveSelected(pages,selectedOrActive().map(p=>p.id),-1);refresh(false)};
@@ -233,8 +255,8 @@ function updateInspector(){
  $("color").value=o.color||"#26343e";$("colorLabel").textContent=o.color||"#26343e";$("stroke").value=o.stroke||2;$("opacity").value=Math.round((o.opacity??1)*100);$("opacityLabel").textContent=$("opacity").value+"%";$("objWidth").value=Math.round(o.w);$("objHeight").value=Math.round(o.h);$("shapeType").value=o.shape||"rect";$("shapeFill").checked=!!o.filled;
 }
 function growText(o){
- const ctx=document.createElement("canvas").getContext("2d");ctx.font=fontString(o);const lines=textLines(ctx,o),needed=(o.fontSize||18)*1.25*Math.max(1,lines.length)+5;
- o.h=Math.max(o.h,Math.min(active().height-o.y,needed));
+ const ctx=document.createElement("canvas").getContext("2d"),quarter=!!(o.turn%180),inner=quarter?{...o,w:o.h,h:o.w}:o;ctx.font=fontString(inner);const lines=textLines(ctx,inner),needed=(o.fontSize||18)*1.25*Math.max(1,lines.length)+5;
+ if(quarter)o.w=Math.max(o.w,Math.min(active().width-o.x,needed));else o.h=Math.max(o.h,Math.min(active().height-o.y,needed));
 }
 let editField=null;
 function bindProperty(id,fn){

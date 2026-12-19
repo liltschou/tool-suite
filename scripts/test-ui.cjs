@@ -27,6 +27,8 @@ global.confirm=()=>true;
  ids.copyObject.click();assert.equal(ids.selectedProperties.hidden,false);ids.deleteObject.click();assert.equal(ids.selectedProperties.hidden,true);
  ids.duplicatePage.click();assert.equal(ids.pageCount.textContent,2);ids.rotatePage.click();assert.equal(ids.paper.style.transform,"rotate(90deg)");
  ids.deletePage.click();assert.equal(ids.pageCount.textContent,1);ids.undoBtn.click();assert.equal(ids.pageCount.textContent,2);ids.redoBtn.click();assert.equal(ids.pageCount.textContent,1);
+ ids.rangePage.click();ids.rangeValue.value="1";ids.applyRange.click();assert.equal(ids.rangeDialog.open,false);
+ ids.stampPage.click();ids.stampType.value="number";ids.stampText.value="{n} / {total}";ids.stampStart.value="1";ids.stampSize.value="12";ids.stampOpacity.value="100";ids.stampPosition.value="bottom";ids.stampColor.value="#34465c";ids.applyStamp.click();assert.equal(ids.stampDialog.open,false);ids.undoBtn.click();
  ids.langBtn.click();assert.equal(document.documentElement.lang,"de");
  console.log("PASS application initialization, blank page, add/edit/copy/remove text, page duplicate/rotate/delete, undo/redo and language switch (mock DOM)");
 })().catch(err=>{console.error(err);process.exitCode=1});

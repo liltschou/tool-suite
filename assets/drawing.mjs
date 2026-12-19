@@ -29,6 +29,7 @@ export function textLayout(ctx,o){
 }
 export function drawObject(ctx,o,assets,origin=false){
  ctx.save();ctx.translate(origin?0:o.x,origin?0:o.y);ctx.globalAlpha=o.opacity??1;
+ if(o.turn){const w=o.w,h=o.h,a=o.turn*Math.PI/180,sw=o.turn%180!==0;ctx.translate(w/2,h/2);ctx.rotate(a);const innerW=sw?h:w,innerH=sw?w:h;ctx.translate(-innerW/2,-innerH/2);o={...o,w:innerW,h:innerH,turn:0}}
  const w=o.w,h=o.h;ctx.fillStyle=o.color||"#243044";ctx.strokeStyle=o.color||"#243044";ctx.lineWidth=o.stroke||2;ctx.lineJoin="round";ctx.lineCap="round";
  if(o.type==="text"||o.type==="replace"){
   if(o.type==="replace"){ctx.save();ctx.globalAlpha=1;ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);ctx.restore()}
