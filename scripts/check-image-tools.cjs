@@ -14,5 +14,14 @@ vm.runInContext(fs.readFileSync(path.join(__dirname,"../assets/image-tools.js"),
  const names=ctx.renamePlan([{path:"folder/a.png"},{path:"folder/a.png"}],{mode:"prefix",prefix:"my/image"});
  assert.equal(names[0],"folder/my-image-a.png");assert.equal(names[1],"folder/my-image-a (2).png");
  assert.equal(ctx.outputFileName("folder/image-001.png","image/webp",true),"image-001.webp");
+ assert.deepEqual(JSON.parse(JSON.stringify(ctx.rotatedDimensions(1920,1080,90))),{width:1080,height:1920});
+ assert.deepEqual(JSON.parse(JSON.stringify(ctx.rotatedDimensions(1920,1080,180))),{width:1920,height:1080});
+ assert.equal(ctx.imagePreset("email").target,500);
+ const calls=[],fake={save(){},restore(){},translate(...v){calls.push(["translate",...v])},scale(...v){calls.push(["scale",...v])},rotate(v){calls.push(["rotate",v])},drawImage(_, ...v){calls.push(["drawImage",...v])}};
+ ctx.drawTransformed(fake,{},100,200,{rotation:90,flipX:true});
+ assert.deepEqual(calls[1],["scale",-1,1]);assert.deepEqual(calls[3],["drawImage",-100,-50,200,100]);
+ const report=ctx.conversionReport([{path:"=formula.jpg",file:{name:"=formula.jpg",size:1000},name:"output.webp",out:{size:500,type:"image/webp"},w:100,h:50,targetBytes:500,targetMet:true}]);
+ assert.ok(report.includes("'=formula.jpg"));assert.ok(report.includes("1000,500,500,50.00,100,50"));assert.ok(report.includes("500,true"));
+ console.log("PASS rotation, mirror, presets, measured CSV data and formula escaping");
  console.log("PASS custom bounds, upscale/stretch, target quality, PNG resize, unreachable target, safe rename and collisions");
 })().catch(err=>{console.error(err);process.exitCode=1});

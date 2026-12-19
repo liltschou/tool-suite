@@ -36,3 +36,10 @@ npm run build
 Manuelle Release-Prüfung: verschiedene Bilder, Zielgröße mit und ohne Größenreduktion, HEIC eines Smartphones, Stapelumbenennung mit ZIP, PDF (inkl. HEIC), Desktop- und Mobilansicht, Theme, alle Sprachen, PWA-Installation und Offline-Start. Rechtsangaben vervollständigen. Kein Bild-Upload, kein Tracking. 
 
 Für kommerzielle Nutzung Hosting-Tarif und rechtliche Anforderungen gesondert prüfen.
+
+## v2.2 Preview
+
+- Schnellprofile Web, E-Mail, hohe JPG-Qualität und PNG-Transparenz.
+- Drehung/Spiegelung und JPG-Hintergrundfarbe für konvertierte Dateien; Original-PDF-Export bleibt aus Originalen.
+- ZIP nur mit konvertierten Dateien; CSV-Bericht mit tatsächlichen Größen, Einsparung, Maße und Zielerreichung (keine Ziel-Erfolgsmeldung ohne Ziel).
+- Links zu den anderen Tools über assets/network.js und network-links.js. Die bestätigte Hub-URL wird nach dessen Deployment mit toolhub/scripts/sync-network.cjs gesetzt.

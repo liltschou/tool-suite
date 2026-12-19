@@ -28,6 +28,7 @@
 <script defer src="/assets/pwa.js"></script>
 <script defer src="/assets/config.js"></script>
 <script defer src="/assets/privacy.js"></script>
+<script defer src="/assets/network.js"></script><script defer src="/assets/network-links.js"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -43,7 +44,7 @@
 <h2>Display and offline use</h2><p>An explicitly chosen theme is remembered on this device. The installed app may store public application files for offline use, never images, filenames or exported documents.</p>
 <h2>Optional analytics</h2><p>Analytics is disabled in this draft configuration. If Vercel Web Analytics is activated, it must only load after consent. It measures page views and technical visit information; image files and filenames are not included. Complete the provider and data processing details before activation.</p>
 <h2>Your rights</h2><p>Depending on the circumstances, GDPR rights include access, correction, erasure, restriction, portability, objection, withdrawal of consent and a complaint to a competent supervisory authority. Add the controller contact and relevant authority details.</p><a href="/">Back to the tool</a></main>
-<footer class="footer"><div><strong>pixelpress</strong><span>Private image tools.</span></div><nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/imprint.html">Legal notice</a><button type="button" class="text-button" data-privacy-settings>Privacy settings</button><button type="button" class="text-button" id="installApp" hidden>Install app</button></nav></footer>
+<footer class="footer"><div><strong>pixelpress</strong><span>Private image tools.</span></div><nav aria-label="Legal"><a data-network-link="hub" hidden>Tools</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="/privacy.html">Privacy</a><a href="/imprint.html">Legal notice</a><button type="button" class="text-button" data-privacy-settings>Privacy settings</button><button type="button" class="text-button" id="installApp" hidden>Install app</button></nav></footer>
 <dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
 <h2 id="privacyTitle">Privacy settings</h2><p id="privacyDescription"></p>
 <div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">Reject optional analytics</button><button type="button" class="secondary" id="allowAnalytics">Allow optional analytics</button><button type="button" class="text-button" id="closePrivacy">Close</button></div>

@@ -54,10 +54,10 @@ function render(){
     remove.disabled=busy;controls.append(remove);
     row.append(check,img,detail,controls);list.append(row);
   });
-  for(const id of ["choose","chooseFolder","clear","selectAll","selectNone","sortNames","format","size","zipMode","pdfLayout","pdfOrientation","pdfResolution","dimensionMode","customWidth","customHeight","keepRatio","allowUpscale","targetKB","targetShrink","renameMode","renamePrefix","renameStart","applyRename"]) $(id).disabled=busy;
+  for(const id of ["choose","chooseFolder","clear","selectAll","selectNone","sortNames","format","size","zipMode","pdfLayout","pdfOrientation","pdfResolution","dimensionMode","customWidth","customHeight","keepRatio","allowUpscale","targetKB","targetShrink","renameMode","renamePrefix","renameStart","applyRename","quickPreset","rotation","jpgBackground","flipX","flipY"]) $(id).disabled=busy;
   $("quality").disabled=busy||$("format").value==="image/png";
   $("run").disabled=busy||!items.length;$("zip").disabled=busy||!items.length;
-  const done=items.filter(i=>i.out);$("summary").hidden=!done.length;
+  const done=items.filter(i=>i.out);$("summary").hidden=!done.length;$("report").disabled=busy||!done.length;$("zip").disabled=busy||!items.length||($("zipMode").value==="completed"&&!done.length);
   if(done.length){const orig=done.reduce((sum,i)=>sum+i.file.size,0),out=done.reduce((sum,i)=>sum+i.out.size,0);
     $("summary").textContent=t(`${done.length} completed · ${bytes(orig)} → ${bytes(out)}`,`${done.length} fertig · ${bytes(orig)} → ${bytes(out)}`,`${done.length} terminées · ${bytes(orig)} → ${bytes(out)}`,`${done.length} completadas · ${bytes(orig)} → ${bytes(out)}`)+(out<orig?" · "+bytes(orig-out)+t(" saved"," gespart"," économisés"," ahorrado"):" · "+t("For smaller files, try WebP or reduce dimensions.","Für kleinere Dateien WebP oder geringere Maße wählen.","Essayez WebP ou réduisez les dimensions.","Prueba WebP o reduce las dimensiones."));}
   pdfInfo();
@@ -94,6 +94,13 @@ $("quality").oninput=()=>$("qvalue").textContent=$("quality").value+"%";
 $("format").onchange=formatInfo;
 function dimensionInfo(){const custom=$("dimensionMode").value==="custom";$("customDimensions").hidden=!custom;$("presetDimensions").hidden=custom}
 $("dimensionMode").onchange=dimensionInfo;
+$("zipMode").onchange=render;
+$("quickPreset").onchange=()=>{
+ const preset=imagePreset($("quickPreset").value);if(!preset)return;
+ $("format").value=preset.mime;$("quality").value=String(preset.quality);$("qvalue").textContent=preset.quality+"%";$("size").value=String(preset.edge);$("targetKB").value=preset.target||"";$("targetShrink").checked=true;$("dimensionMode").value="preset";$("allowUpscale").checked=false;
+ dimensionInfo();formatInfo();
+};
+for(const id of ["format","quality","size","targetKB","dimensionMode","customWidth","customHeight","keepRatio","allowUpscale","targetShrink"])$(id).addEventListener("input",()=>$("quickPreset").value="");
 $("applyRename").onclick=()=>{
  const mode=$("renameMode").value,start=Number($("renameStart").value);
  if(!Number.isInteger(start)||start<0||start>999999){message(t("Invalid start number.","Ungültige Startnummer.","Numéro initial invalide.","Número inicial no válido."));return}
@@ -119,16 +126,18 @@ $("run").onclick=async()=>{
     try{
       const im=await decodeItem(it);
       if(im.naturalWidth*im.naturalHeight>60000000)throw Error(t("Image exceeds 60 megapixels.","Bild über 60 Megapixel.","Image de plus de 60 mégapixels.","La imagen supera 60 megapíxeles."));
-      const {width,height}=fitDimensions(im.naturalWidth,im.naturalHeight,options);
+      const transform={rotation:Number($("rotation").value),flipX:$("flipX").checked,flipY:$("flipY").checked};
+      const sourceDims=rotatedDimensions(im.naturalWidth,im.naturalHeight,transform.rotation);
+      const {width,height}=fitDimensions(sourceDims.width,sourceDims.height,options);
       if(width*height>60000000)throw Error(t("Output exceeds 60 megapixels.","Ausgabe über 60 Megapixel.","Sortie de plus de 60 mégapixels.","La salida supera 60 megapíxeles."));
       canvas=document.createElement("canvas");
       const result=await encodeToTarget({width,height,quality,mime,target:Math.round(targetKB*1024),shrink:$("targetShrink").checked,encode:async(w,h,q)=>{
         canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");
-        if(mime==="image/jpeg"){ctx.fillStyle="white";ctx.fillRect(0,0,w,h)}
-        ctx.drawImage(im,0,0,w,h);
+        if(mime==="image/jpeg"){ctx.fillStyle=$("jpgBackground").value;ctx.fillRect(0,0,w,h)}
+        drawTransformed(ctx,im,w,h,transform);
         const out=await new Promise(r=>canvas.toBlob(r,mime,q));if(!out||out.type!==mime)throw Error(t("Output format not supported by this browser.","Ausgabeformat vom Browser nicht unterstützt.","Format non pris en charge par ce navigateur.","Formato no compatible con este navegador."));return out;
       }});
-      it.w=result.width;it.h=result.height;it.out=result.blob;it.targetMet=result.met;it.resultUrl=URL.createObjectURL(it.out);
+      it.w=result.width;it.h=result.height;it.out=result.blob;it.targetMet=result.met;it.targetBytes=Math.round(targetKB*1024);it.resultUrl=URL.createObjectURL(it.out);
       it.name=outputFileName(it.exportPath||it.path,mime,!!it.exportPath);
     }catch(error){it.error=error.message}finally{if(canvas)canvas.width=canvas.height=0;it.processing=false;render()}
   }
@@ -141,10 +150,11 @@ function downloadBlob(blob,name){
   if(blob.type==="application/pdf"){const open=element("a","secondary",t("Open PDF","PDF öffnen","Ouvrir le PDF","Abrir PDF"));open.href=url;open.target="_blank";open.rel="noopener";panel.append(open)}
   const old=latestDownloadUrl;latestDownloadUrl=url;if(old)URL.revokeObjectURL(old);try{link.click()}catch{}panel.scrollIntoView({block:"nearest",behavior:"auto"});
 }
+$("report").onclick=()=>{const done=items.filter(i=>i.out);if(done.length)downloadBlob(new Blob(["\ufeff"+conversionReport(done)],{type:"text/csv;charset=utf-8"}),"pixelpress-report.csv")};
 $("zip").onclick=async()=>{
-  if(busy||!items.length)return;const renamed=$("zipMode").value==="renamed",originals=$("zipMode").value!=="results";busy=true;render();
+  if(busy||!items.length)return;const renamed=$("zipMode").value==="renamed",onlyCompleted=$("zipMode").value==="completed",originals=!onlyCompleted&&$("zipMode").value!=="results";busy=true;render();
   try{
-    const entries=archiveEntries(items,originals,renamed);const zip=await buildFolderZip(entries,(n,total)=>message(t(`Creating ZIP: ${n}/${total}`,`ZIP erstellen: ${n}/${total}`,`Création du ZIP : ${n}/${total}`,`Creando ZIP: ${n}/${total}`)));
+    const entries=archiveEntries(onlyCompleted?items.filter(i=>i.out):items,originals,renamed);if(!entries.length)return;const zip=await buildFolderZip(entries,(n,total)=>message(t(`Creating ZIP: ${n}/${total}`,`ZIP erstellen: ${n}/${total}`,`Création du ZIP : ${n}/${total}`,`Creando ZIP: ${n}/${total}`)));
     downloadBlob(zip,originals?"pixelpress-originals.zip":"pixelpress-images.zip");message(t(`ZIP ready: ${entries.length} images · ${bytes(zip.size)}.`,`ZIP fertig: ${entries.length} Bilder · ${bytes(zip.size)}.`,`ZIP prêt : ${entries.length} images · ${bytes(zip.size)}.`,`ZIP listo: ${entries.length} imágenes · ${bytes(zip.size)}.`));
   }catch(error){message(t("ZIP could not be created: ","ZIP nicht erstellt: ","Impossible de créer le ZIP : ","No se pudo crear el ZIP: ")+error.message)}finally{busy=false;render()}
 };
@@ -176,3 +186,4 @@ if(preset==="resize")$("dimensionMode").value="custom";
 if(preset==="heic-to-jpg"||preset==="webp-to-jpg")$("format").value="image/jpeg";
 if(preset==="jpg-to-webp")$("format").value="image/webp";
 dimensionInfo();formatInfo();render();
+document.querySelectorAll("[data-network-link]").forEach(link=>link.addEventListener("click",event=>{if(items.length&&!confirm(t("Leaving this tool clears the current image selection. Continue?","Beim Verlassen des Tools wird die aktuelle Bildauswahl geleert. Fortfahren?","Quitter cet outil efface la sélection actuelle. Continuer ?","Salir de esta herramienta borra la selección actual. ¿Continuar?")))event.preventDefault()}));

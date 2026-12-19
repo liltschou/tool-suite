@@ -44,3 +44,22 @@ function outputFileName(path,mime,renamed=false){
  const leaf=path.split("/").pop(),stem=leaf.replace(/\.[^.]+$/,""),ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[mime];
  return stem+(renamed?"":"-compressed")+"."+ext;
 }
+function imagePreset(name){
+ const presets={web:{mime:"image/webp",quality:80,edge:1280,target:0},email:{mime:"image/jpeg",quality:85,edge:1920,target:500},detail:{mime:"image/jpeg",quality:95,edge:0,target:0},alpha:{mime:"image/png",quality:100,edge:0,target:0}};
+ return presets[name]||null;
+}
+function rotatedDimensions(w,h,rotation){return rotation===90||rotation===270?{width:h,height:w}:{width:w,height:h}}
+function drawTransformed(ctx,image,w,h,{rotation=0,flipX=false,flipY=false}={}){
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(flipX?-1:1,flipY?-1:1);ctx.rotate(rotation*Math.PI/180);
+ const {width,height}=rotatedDimensions(w,h,rotation);ctx.drawImage(image,-width/2,-height/2,width,height);ctx.restore();
+}
+function csvCell(value){
+ let s=String(value??"");
+ if(/^[\s\uFEFF]*[=+\-@]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function conversionReport(items){
+ return ["source,output,original_bytes,output_bytes,saved_bytes,saved_percent,width_px,height_px,format,target_bytes,target_met",...items.filter(i=>i.out).map(i=>[
+  csvCell(i.path||i.file.name),csvCell(i.name),i.file.size,i.out.size,i.file.size-i.out.size,i.file.size?((1-i.out.size/i.file.size)*100).toFixed(2):"",i.w,i.h,csvCell(i.out.type),i.targetBytes||"",i.targetBytes?(i.targetMet===false?"false":"true"):""
+ ].join(","))].join("\r\n")+"\r\n";
+}
