@@ -1,0 +1,15 @@
+{
+  "name": "paperdesk-pdf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser-only PDF editor",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/test.cjs && node scripts/test-ui.cjs",
+    "start": "node scripts/serve.cjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38"
+  }
+}
