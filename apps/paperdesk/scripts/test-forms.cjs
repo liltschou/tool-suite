@@ -1,0 +1,27 @@
+const assert=require("assert").strict,lib=require("pdf-lib");
+(async()=>{
+ global.PDFLib=lib;
+ const {describeFields,applyFormEdits,canKeepForm,normalizeValue}=await import("../assets/forms.mjs");
+ const {createPDF}=await import("../assets/pdf-engine.mjs");
+ const {makePage}=await import("../assets/model.mjs");
+ const pdf=await lib.PDFDocument.create(),p=pdf.addPage([200,300]),q=pdf.addPage([300,400]),form=pdf.getForm();
+ const name=form.createTextField("name");name.setMaxLength(40);name.addToPage(p,{x:10,y:180,width:150,height:20});
+ const cb=form.createCheckBox("accept");cb.addToPage(p,{x:10,y:150,width:20,height:20});
+ const radio=form.createRadioGroup("radio");radio.addOptionToPage("A",p,{x:10,y:100,width:20,height:20});radio.addOptionToPage("B",p,{x:45,y:100,width:20,height:20});
+ const dropdown=form.createDropdown("country");dropdown.addOptions(["DE","EN"]);dropdown.addToPage(q,{x:10,y:180,width:150,height:25});
+ const list=form.createOptionList("options");list.addOptions(["X","Y","Z"]);list.enableMultiselect();list.addToPage(q,{x:10,y:80,width:150,height:80});
+ const ro=form.createTextField("readonly");ro.setText("protected");ro.enableReadOnly();ro.addToPage(p,{x:10,y:30,width:150,height:20});
+ const bytes=await pdf.save(),loaded=await lib.PDFDocument.load(bytes),fields=describeFields(loaded,lib),find=n=>fields.find(f=>f.name===n);
+ assert.equal(fields.length,6);assert.equal(find("name").maxLength,40);assert.equal(find("options").multi,true);assert.equal(find("readonly").readOnly,true);
+ assert.throws(()=>normalizeValue(find("readonly"),"changed"));assert.throws(()=>normalizeValue(find("country"),"invalid"));
+ const edits=[["name","Müller"],["accept",true],["radio","B"],["country","DE"],["options",["X","Z"]]].map(([name,value])=>({sourceId:"src",name,value}));
+ const src={pdf:loaded,originalBytes:bytes,formFields:fields,view:{getPage:async n=>({getViewport:()=>({convertToPdfPoint:(x,y)=>[x,(n===1?300:400)-y]})})}},sources=new Map([["src",src]]),pages=[makePage("src",0,200,300),makePage("src",1,300,400)];
+ assert.equal(canKeepForm(pages,sources),true);
+ const saved=await lib.PDFDocument.load(await createPDF(pages,sources,new Map(),()=>{},edits)),f=saved.getForm();
+ assert.equal(f.getTextField("name").getText(),"Müller");assert.equal(f.getCheckBox("accept").isChecked(),true);assert.equal(f.getRadioGroup("radio").getSelected(),"B");assert.deepEqual(f.getDropdown("country").getSelected(),["DE"]);assert.deepEqual(f.getOptionList("options").getSelected(),["X","Z"]);
+ assert.equal(loaded.getForm().getTextField("name").getText(),undefined);
+ const reversed=[pages[1],pages[0]];assert.equal(canKeepForm(reversed,sources),false);
+ const flat=await lib.PDFDocument.load(await createPDF(reversed,sources,new Map(),()=>{},edits));assert.equal(flat.getPageCount(),2);assert.equal(flat.getPage(0).getWidth(),300);assert.equal(flat.getForm().getFields().length,0);
+ const cleared=applyFormEdits(saved,[{name:"radio",value:""},{name:"accept",value:false},{name:"options",value:[]}],lib);assert.equal(cleared.getRadioGroup("radio").getSelected(),undefined);assert.equal(cleared.getCheckBox("accept").isChecked(),false);assert.deepEqual(cleared.getOptionList("options").getSelected(),[]);
+ console.log("PASS real PDF AcroForm types, validation, interactive export, original preservation and reordered flattened export");
+})().catch(err=>{console.error(err);process.exitCode=1});

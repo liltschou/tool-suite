@@ -8,7 +8,7 @@ One repository, independent browser-based applications.
 | PixelPress | apps/pixelpress | 8765 | npm run build -> dist |
 | PaperDesk | apps/paperdesk | 8766 | npm run build -> dist |
 
-Each app owns its own dependencies, page rendering, privacy logic and Vercel configuration. The shared directory is reserved for later reusable components; the migration deliberately preserves the existing independent builds.
+Each app owns its own dependencies, page rendering and Vercel configuration. The shared shell in `shared/suite/` owns navigation, design tokens, German/dark defaults, local language and theme preferences, privacy settings and centrally disabled analytics. No tracking is loaded. Changes to shared files must be synchronized into the independently deployed apps with `node scripts/sync-shared.cjs`; commit both the source and generated copies. The check script verifies synchronization.
 
 ## Start locally (separate terminals)
 

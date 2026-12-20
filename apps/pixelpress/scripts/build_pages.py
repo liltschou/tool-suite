@@ -13,7 +13,7 @@ ROWS = [line.split("\t") for line in (ROOT/"scripts/legacy_translations.tsv").re
 assert len(KEYS) == len(ROWS) and all(len(row)==2 for row in ROWS)
 TRANSLATIONS = dict(zip(KEYS, ROWS))
 def prefix(lang):
-    return "/" if lang == "en" else f"/{lang}/"
+    return "/" if lang == "de" else f"/{lang}/"
 
 def build(lang):
     de = lang == "de"
@@ -27,13 +27,13 @@ def build(lang):
         alternate_en = "/" + path[len(home):]
         alternates = "\n".join(f'<link rel="alternate" hreflang="{locale}" href="{BASE}{prefix(locale)}{alternate_en[1:]}">' for locale in LANGUAGES)
         return f'''<!doctype html>
-<html lang="{lang}">
+<html lang="{lang}" data-theme="dark" data-app="pixelpress">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{page_title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#10171e">
 <meta name="robots" content="{'noindex,follow' if legal else 'index,follow'}">
 <link rel="canonical" href="{BASE}{path}">
 {alternates}
@@ -49,31 +49,20 @@ def build(lang):
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
-<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/suite/suite.css">
+<script src="/assets/suite/config.js"></script><script src="/assets/suite/suite.js"></script>
 <script defer src="/assets/pwa.js"></script>
-<script defer src="/assets/config.js"></script>
-<script defer src="/assets/privacy.js"></script>
-<script defer src="/assets/network.js"></script><script defer src="/assets/network-links.js"></script>
+
 </head>'''
     def header(page=""):
         suffix = page
         return f'''
 <body>
 <a href="#main" class="skip">{t("Skip to content","Zum Inhalt springen")}</a>
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="{home}"><span class="logo" aria-hidden="true">p</span><span>pixelpress</span></a>
-<div class="header-actions"><span class="private-badge"><span aria-hidden="true">●</span> {t("Local processing","Lokale Verarbeitung")}</span>
-<button id="themeToggle" class="theme-toggle" type="button" aria-label="{t("Toggle dark mode","Dunkelmodus umschalten","Changer le thème sombre","Cambiar modo oscuro")}" aria-pressed="false">☾</button>
-<nav class="language" aria-label="{t("Language","Sprache")}">{''.join(f'<a href="{prefix(locale)}{suffix}" lang="{locale}" hreflang="{locale}" {"aria-current=page" if locale==lang else ""}>{locale.upper()}</a>' for locale in LANGUAGES)}</nav></div>
-</div></header>'''
+<header id="suiteHeader" class="suite-header"></header>'''
     def footer():
         return f'''
 <footer class="footer"><div><strong>pixelpress</strong><span>{t("Private image tools.","Private Bildwerkzeuge.")}</span></div><nav aria-label="{t("Legal","Rechtliches")}"><a data-network-link="hub" hidden>Tools</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="{home}privacy.html">{t("Privacy","Datenschutz")}</a><a href="{home}imprint.html">{t("Legal notice","Impressum")}</a><button type="button" class="text-button" data-privacy-settings>{t("Privacy settings","Datenschutzeinstellungen")}</button><button type="button" class="text-button" id="installApp" hidden>{t("Install app","App installieren","Installer l’application","Instalar aplicación")}</button></nav></footer>
-<dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
-<h2 id="privacyTitle">{t("Privacy settings","Datenschutzeinstellungen")}</h2><p id="privacyDescription"></p>
-<div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">{t("Reject optional analytics","Optionale Analyse ablehnen")}</button><button type="button" class="secondary" id="allowAnalytics">{t("Allow optional analytics","Optionale Analyse erlauben")}</button><button type="button" class="text-button" id="closePrivacy">{t("Close","Schließen")}</button></div>
-<a href="{home}privacy.html">{t("Read our privacy notice","Datenschutzhinweise lesen")}</a></dialog>
-<section id="consentBanner" class="consent-banner" hidden aria-labelledby="consentTitle"><div><h2 id="consentTitle">{t("Optional web analytics","Optionale Webanalyse")}</h2><p>{t("We would like to measure visits to improve this site. No image contents or filenames are sent. You can refuse and still use all tools.","Wir möchten Besuche messen, um die Website zu verbessern. Bildinhalte und Dateinamen werden nicht übertragen. Alle Werkzeuge bleiben auch bei Ablehnung verfügbar.")}</p><a href="{home}privacy.html">{t("Privacy details","Datenschutzhinweise")}</a></div><div class="consent-actions"><button class="secondary" id="bannerReject">{t("Reject","Ablehnen")}</button><button class="secondary" id="bannerAccept">{t("Allow analytics","Analyse erlauben")}</button></div></section>
 </body></html>'''
     page = head(title, description, home) + header() + f'''
 <main id="main" class="main">
@@ -125,7 +114,7 @@ def build(lang):
     page=page[:start]+'<div class="workspace-left">'+page[start:settings]+page[queue:exports]+'</div><div class="workspace-right">'+page[settings:queue]+page[exports:end]+'</div>'+page[end:]
     tool_links = '<section class="explainer"><h2>'+t("Image tools","Bildwerkzeuge","Outils d’image","Herramientas de imagen")+'</h2><nav class="tool-links">'+''.join(f'<a href="{home}tools/{slug}/">{t(*labels)}</a>' for slug,(labels,desc) in TOOLS.items())+'</nav></section>'
     page = page.replace("</main>",tool_links+"</main>",1)
-    folder = ROOT / (lang if lang != "en" else "")
+    folder = ROOT / (lang if lang != "de" else "")
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(page, encoding="utf-8")
     import re
@@ -157,6 +146,11 @@ def build(lang):
 for language in LANGUAGES:
     build(language)
 
+# Keep legacy German paths as aliases; canonical and hreflang targets point to /.
+for source in list(ROOT.glob("*.html")) + list((ROOT/"tools").glob("*/index.html")):
+    target = ROOT/"de"/source.relative_to(ROOT)
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(source.read_text(encoding="utf-8"),encoding="utf-8")
 (ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n",encoding="utf-8")
 urls = [BASE+prefix(lang)+route for lang in LANGUAGES for route in [""]+[f"tools/{slug}/" for slug in TOOLS]]
 (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f"<url><loc>{url}</loc></url>" for url in urls)+'</urlset>\n',encoding="utf-8")

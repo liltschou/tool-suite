@@ -1,6 +1,6 @@
 # Tools — hub (working title)
 
-Central, independent homepage linking to the user's projects. English/German, dark mode, search, categories, local favorites. No tracking, login or file upload. No runtime dependencies. Add future projects to assets/catalog.js and their verified HTTPS URLs to assets/network.js.
+Central, independent homepage linking to the user's projects. English/German, dark mode, search, categories, local favorites. No tracking, login or file upload. No runtime dependencies. Add future projects to assets/catalog.js and their verified HTTPS URLs to shared/suite/config.js (repository root; synchronize afterwards).
 
 ## Local preview
 python -m http.server 8767 --bind 127.0.0.1

@@ -6,7 +6,7 @@ import subprocess
 from urllib.parse import urlparse
 
 root = Path(__file__).resolve().parents[1]
-pages = list(root.glob("*.html")) + list(root.glob("tools/*/index.html")) + [p for lang in ("de","fr","es") for p in (root/lang).rglob("*.html")]
+pages = list(root.glob("*.html")) + list(root.glob("tools/*/index.html")) + [p for lang in ("de","en","fr","es") for p in (root/lang).rglob("*.html")]
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(); self.ids=[]; self.refs=[]; self.lang=None; self.h1=0
@@ -23,7 +23,7 @@ for path in pages:
     page=Page(); page.feed(path.read_text(encoding="utf-8"))
     assert len(page.ids)==len(set(page.ids)), path
     assert page.h1==1, path
-    assert page.lang==(path.relative_to(root).parts[0] if path.relative_to(root).parts[0] in ("de","fr","es") else "en"), path
+    assert page.lang==(path.relative_to(root).parts[0] if path.relative_to(root).parts[0] in ("de","en","fr","es") else "de"), path
     for ref in page.refs:
         target=root / urlparse(ref).path.lstrip("/")
         if target.is_dir(): target=target/"index.html"

@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark" data-app="pixelpress">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redimensionar imágenes en línea - PixelPress</title>
 <meta name="description" content="Indica ancho, alto o ambos. Por defecto se conservan las proporciones; puedes permitir deformación y ampliación.">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#10171e">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://pixelpress-ebon.vercel.app/es/tools/resize/">
-<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/tools/resize/">
-<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/de/tools/resize/">
+<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/en/tools/resize/">
+<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/tools/resize/">
 <link rel="alternate" hreflang="fr" href="https://pixelpress-ebon.vercel.app/fr/tools/resize/">
 <link rel="alternate" hreflang="es" href="https://pixelpress-ebon.vercel.app/es/tools/resize/">
 <link rel="alternate" hreflang="x-default" href="https://pixelpress-ebon.vercel.app/tools/resize/">
@@ -24,20 +24,14 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
-<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/suite/suite.css">
+<script src="/assets/suite/config.js"></script><script src="/assets/suite/suite.js"></script>
 <script defer src="/assets/pwa.js"></script>
-<script defer src="/assets/config.js"></script>
-<script defer src="/assets/privacy.js"></script>
-<script defer src="/assets/network.js"></script><script defer src="/assets/network-links.js"></script>
+
 </head>
 <body>
 <a href="#main" class="skip">Ir al contenido</a>
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="/es/"><span class="logo" aria-hidden="true">p</span><span>pixelpress</span></a>
-<div class="header-actions"><span class="private-badge"><span aria-hidden="true">●</span> Procesamiento local</span>
-<button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar modo oscuro" aria-pressed="false">☾</button>
-<nav class="language" aria-label="Idioma"><a href="/tools/resize/" lang="en" hreflang="en" >EN</a><a href="/de/tools/resize/" lang="de" hreflang="de" >DE</a><a href="/fr/tools/resize/" lang="fr" hreflang="fr" >FR</a><a href="/es/tools/resize/" lang="es" hreflang="es" aria-current=page>ES</a></nav></div>
-</div></header>
+<header id="suiteHeader" class="suite-header"></header>
 <main id="main" class="main" data-preset="resize">
 <section class="intro"><h1>Redimensionar imágenes en línea</h1><p>Indica ancho, alto o ambos. Por defecto se conservan las proporciones; puedes permitir deformación y ampliación.</p></section>
 <div class="workspace"><div class="workspace-left">
@@ -79,9 +73,4 @@
 <script defer src="/assets/image-tools.js"></script><script defer src="/assets/heic.js"></script><script defer src="/assets/exports.js"></script><script defer src="/assets/app.js"></script>
 
 <footer class="footer"><div><strong>pixelpress</strong><span>Herramientas de imagen privadas.</span></div><nav aria-label="Información legal"><a data-network-link="hub" hidden>Tools</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="/es/privacy.html">Privacidad</a><a href="/es/imprint.html">Aviso legal</a><button type="button" class="text-button" data-privacy-settings>Ajustes de privacidad</button><button type="button" class="text-button" id="installApp" hidden>Instalar aplicación</button></nav></footer>
-<dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
-<h2 id="privacyTitle">Ajustes de privacidad</h2><p id="privacyDescription"></p>
-<div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">Rechazar análisis opcionales</button><button type="button" class="secondary" id="allowAnalytics">Permitir análisis opcionales</button><button type="button" class="text-button" id="closePrivacy">Cerrar</button></div>
-<a href="/es/privacy.html">Leer nuestra política de privacidad</a></dialog>
-<section id="consentBanner" class="consent-banner" hidden aria-labelledby="consentTitle"><div><h2 id="consentTitle">Análisis web opcionales</h2><p>Queremos medir las visitas para mejorar el sitio. No se envían contenidos ni nombres de archivo. Puedes rechazar y usar todas las herramientas.</p><a href="/es/privacy.html">Detalles de privacidad</a></div><div class="consent-actions"><button class="secondary" id="bannerReject">Rechazar</button><button class="secondary" id="bannerAccept">Permitir análisis</button></div></section>
 </body></html>

@@ -5,7 +5,7 @@
   "description": "Browser-only PDF editor",
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node scripts/test.cjs && node scripts/test-ui.cjs",
+    "test": "node scripts/test.cjs && node scripts/test-ui.cjs && node scripts/test-forms.cjs",
     "start": "node scripts/serve.cjs"
   },
   "dependencies": {

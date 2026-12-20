@@ -1,27 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="de" data-theme="dark" data-app="paperdesk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Edit, sign, merge and organize PDFs privately in your browser. No uploads, no accounts.">
-<meta name="theme-color" content="#f6f7f8">
+<meta name="theme-color" content="#10171e">
 <title>PaperDesk — Private PDF editor</title>
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/vendor/pdf-lib/pdf-lib.min.js" defer></script>
-<script src="/assets/network.js" defer></script><script src="/assets/network-links.js" defer></script>
+<link rel="stylesheet" href="/assets/suite/suite.css"><script src="/assets/suite/config.js"></script><script src="/assets/suite/suite.js"></script>
 <script type="module" src="/assets/app.mjs"></script>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="/" aria-label="PaperDesk"><span class="brand-mark" aria-hidden="true">P</span><span>paper<span class="brand-accent">desk</span></span></a>
+<header id="suiteHeader" class="suite-header"></header><div class="topbar docbar">
   <div class="document-title"><span id="docName" data-t="untitled">Untitled document</span><small id="docMeta" data-t="noDoc">No document open</small></div>
   <div class="top-actions">
-    <span class="local-indicator"><i></i><span data-t="localOnly">On-device only</span></span>
-    <button class="plain" id="privacyBtn" data-t="privacy">Privacy</button>
-    <button class="lang" id="langBtn" aria-label="Change language">EN</button>
     <button class="primary" id="exportBtn" disabled><span aria-hidden="true">↓</span> <span data-t="download">Download PDF</span></button>
   </div>
-</header>
+</div>
 <nav class="toolbar" aria-label="PDF editing tools">
   <div class="tools-group">
     <button class="tool" id="openBtn"><span class="tool-icon">↥</span><span data-t="open">Open</span></button>
@@ -36,7 +32,7 @@
     <button class="tool" data-tool="highlight"><span class="tool-icon highlight-icon">▰</span><span data-t="highlight">Highlight</span></button>
     <button class="tool" data-tool="rect"><span class="tool-icon">□</span><span data-t="shape">Shape</span></button>
     <button class="tool" data-tool="cover"><span class="tool-icon">▧</span><span data-t="cover">Cover</span></button>
-    <button class="tool" id="imageBtn"><span class="tool-icon">▧</span><span data-t="image">Image</span></button>
+    <button class="tool" id="formBtn"><span class="tool-icon">☑</span><span data-t="forms">Forms</span></button><button class="tool" id="imageBtn"><span class="tool-icon">▧</span><span data-t="image">Image</span></button>
     <button class="tool" id="signBtn"><span class="tool-icon signature-icon">∿</span><span data-t="sign">Sign</span></button>
   </div>
   <div class="tools-group history-tools">
@@ -129,7 +125,8 @@
 <div class="field-row"><div><label for="stampColor" data-t="color">Color</label><input id="stampColor" type="color" value="#34465c"></div><div><label for="stampOpacity" data-t="opacity">Opacity</label><input id="stampOpacity" type="number" min="10" max="100" value="100"></div></div>
 <label class="checkbox"><input type="checkbox" id="stampSelected"><span data-t="selectedOnly">Selected pages only</span></label>
 <div class="dialog-footer"><button class="outline close-dialog" data-t="cancel">Cancel</button><button class="primary" id="applyStamp" data-t="apply">Apply</button></div><p class="warning" id="stampError" hidden></p></dialog>
-<dialog id="exportDialog"><div class="dialog-heading"><div><h2 data-t="exportTitle">Download your PDF</h2><p data-t="exportInfo">The original document is not changed.</p></div><button class="square close-dialog" aria-label="Close">×</button></div><label for="exportName" data-t="fileName">File name</label><input id="exportName" type="text" value="paperdesk-edited.pdf"><label class="checkbox"><input type="checkbox" id="onlySelected"><span data-t="selectedOnly">Export selected pages only</span></label><div class="dialog-footer"><button class="outline close-dialog" data-t="cancel">Cancel</button><button id="confirmExport" class="primary" data-t="download">Download PDF</button></div><p class="muted" id="exportProgress" role="status"></p></dialog>
+<dialog id="formDialog"><div class="dialog-heading"><div><h2 data-t="formTitle">PDF form fields</h2><p data-t="formHint">Fill the interactive fields of the current source PDF. Changes are saved locally in the editor until export.</p></div><button class="square close-dialog" aria-label="Close">×</button></div><p id="formSummary" class="muted"></p><div id="formFields" class="form-fields"></div><p class="warning" id="formError" hidden></p><div class="dialog-footer"><button class="outline close-dialog" data-t="cancel">Cancel</button><button class="primary" id="applyForms" data-t="apply">Apply</button></div></dialog>
+<dialog id="exportDialog"><div class="dialog-heading"><div><h2 data-t="exportTitle">Download your PDF</h2><p data-t="exportInfo">The original document is not changed.</p></div><button class="square close-dialog" aria-label="Close">×</button></div><label for="exportName" data-t="fileName">File name</label><input id="exportName" type="text" value="paperdesk-edited.pdf"><label class="checkbox"><input type="checkbox" id="onlySelected"><span data-t="selectedOnly">Export selected pages only</span></label><div class="dialog-footer"><button class="outline close-dialog" data-t="cancel">Cancel</button><button id="confirmExport" class="primary" data-t="download">Download PDF</button></div><p class="warning" id="formExportNote" hidden></p><p class="muted" id="exportProgress" role="status"></p></dialog>
 <dialog id="privacyDialog"><div class="dialog-heading"><div><h2 data-t="privacyTitle">Private by design</h2><p data-t="privacyCopy">Your documents stay on your device. The editor works with files in browser memory and does not send documents or edits to a server. No accounts, ads, analytics or tracking cookies.</p></div><button class="square close-dialog" aria-label="Close">×</button></div><p class="muted" data-t="privacyLimits">New text and annotations are saved into the exported PDF. Visual replacements and covers do not remove underlying content. Existing interactive forms, links, bookmarks or digital signatures may not survive page copying. Download before closing the tab.</p><div class="dialog-footer"><button class="primary close-dialog" data-t="okay">Got it</button></div></dialog>
 <div id="toast" class="toast" hidden role="status"></div>
 </body>

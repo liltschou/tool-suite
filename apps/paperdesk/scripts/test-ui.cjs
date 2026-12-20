@@ -16,7 +16,7 @@ const ids={};for(const match of html.matchAll(/<([a-z]+)[^>]*\bid="([^"]+)"[^>]*
 for(const id of ["fontFamily","align","shapeType"])ids[id].options=[new El("option"),new El("option"),new El("option")];
 const tools=["select","text","replace","pen","highlight","rect","cover"].map(type=>{const el=new El("button");el.dataset.tool=type;return el});
 const signModes=["draw","type","image"].map(type=>{const el=new El("button");el.dataset.signMode=type;return el});
-global.document={documentElement:{lang:"en"},getElementById:id=>ids[id],createElement:tag=>new El(tag),querySelectorAll:s=>s==="[data-tool]"?tools:s==="[data-sign-mode]"?signModes:[],querySelector:()=>null};
+const listeners={};global.document={addEventListener:(type,fn)=>listeners[type]=fn,documentElement:{lang:"de"},getElementById:id=>ids[id],createElement:tag=>new El(tag),querySelectorAll:s=>s==="[data-tool]"?tools:s==="[data-sign-mode]"?signModes:[],querySelector:()=>null};
 global.window={devicePixelRatio:1,innerWidth:1000,addEventListener(){}};
 global.confirm=()=>true;
 (async()=>{
@@ -29,7 +29,7 @@ global.confirm=()=>true;
  ids.deletePage.click();assert.equal(ids.pageCount.textContent,1);ids.undoBtn.click();assert.equal(ids.pageCount.textContent,2);ids.redoBtn.click();assert.equal(ids.pageCount.textContent,1);
  ids.rangePage.click();ids.rangeValue.value="1";ids.applyRange.click();assert.equal(ids.rangeDialog.open,false);
  ids.stampPage.click();ids.stampType.value="number";ids.stampText.value="{n} / {total}";ids.stampStart.value="1";ids.stampSize.value="12";ids.stampOpacity.value="100";ids.stampPosition.value="bottom";ids.stampColor.value="#34465c";ids.applyStamp.click();assert.equal(ids.stampDialog.open,false);ids.undoBtn.click();
- ids.langBtn.click();assert.equal(document.documentElement.lang,"de");
+ assert.equal(document.documentElement.lang,"de");listeners["suite:language"]({detail:"en"});assert.equal(document.documentElement.lang,"en");ids.formBtn.click();assert.equal(ids.formDialog.open,true);assert.equal(ids.applyForms.disabled,true);
  console.log("PASS application initialization, blank page, add/edit/copy/remove text, page duplicate/rotate/delete, undo/redo and language switch (mock DOM)");
 })().catch(err=>{console.error(err);process.exitCode=1});
 

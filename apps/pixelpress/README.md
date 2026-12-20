@@ -12,7 +12,7 @@ npm run build
 python -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-http://localhost:8765/ ist Englisch, /de/, /fr/ und /es/ sind weitere Sprachversionen. Die Originaldateien bleiben auf dem Gerät. Wenn npm nicht verfügbar ist, ermöglicht `node scripts/build.cjs --without-heic` einen lokalen Testbuild ohne HEIC-Bibliothek. HEIC ist dann nur in Browsern mit nativem Decoder verfügbar.
+http://localhost:8765/ ist Deutsch, /en/, /fr/ und /es/ sind weitere Sprachversionen. /de/ bleibt kompatibel. Die Originaldateien bleiben auf dem Gerät. Wenn npm nicht verfügbar ist, ermöglicht `node scripts/build.cjs --without-heic` einen lokalen Testbuild ohne HEIC-Bibliothek. HEIC ist dann nur in Browsern mit nativem Decoder verfügbar.
 
 ## Deployment
 
@@ -21,7 +21,7 @@ http://localhost:8765/ ist Englisch, /de/, /fr/ und /es/ sind weitere Sprachvers
 - Webseiten werden aus `scripts/build_pages.py` generiert; nach Textänderungen `python scripts/build_pages.py` ausführen und die erzeugten HTML-Dateien committen.
 - Bei Domainwechsel BASE im Generator ändern (Canonical, hreflang, Sitemap) und Seiten neu generieren.
 - Die PWA speichert öffentliche App-Ressourcen für Offline-Nutzung. Bei Änderung der App die Cache-Version in sw.js erhöhen. Kein Bild, Dateiname oder Export wird gecacht.
-- Analytics bleibt deaktiviert. `assets/config.js` und `assets/privacy.js` bereiten eine optionale, zustimmungsbasierte Integration vor; vor Aktivierung Anbieter, Datenverarbeitung und Einwilligung prüfen.
+- Analytics bleibt deaktiviert. Die zentrale Konfiguration `shared/suite/config.js` hält Analytics deaktiviert; vor Aktivierung Anbieter, Datenverarbeitung und Einwilligung prüfen.
 - Impressum und Datenschutzerklärung sind Entwürfe. Betreiberangaben, konkrete Hosting- und Datenverarbeitungsdetails sowie rechtliche Prüfung müssen vor Veröffentlichung ergänzt werden.
 
 ## Prüfungen
@@ -42,4 +42,4 @@ Für kommerzielle Nutzung Hosting-Tarif und rechtliche Anforderungen gesondert p
 - Schnellprofile Web, E-Mail, hohe JPG-Qualität und PNG-Transparenz.
 - Drehung/Spiegelung und JPG-Hintergrundfarbe für konvertierte Dateien; Original-PDF-Export bleibt aus Originalen.
 - ZIP nur mit konvertierten Dateien; CSV-Bericht mit tatsächlichen Größen, Einsparung, Maße und Zielerreichung (keine Ziel-Erfolgsmeldung ohne Ziel).
-- Links zu den anderen Tools über assets/network.js und network-links.js. Die bestätigte Hub-URL wird nach dessen Deployment mit apps/hub/scripts/sync-network.cjs (vom Monorepo-Stammordner) gesetzt.
+- Links zu den anderen Tools über die gemeinsame Suite-Konfiguration.
