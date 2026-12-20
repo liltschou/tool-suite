@@ -1,0 +1,7 @@
+{
+  "name": "pixelpress",
+  "version": "2.1.0",
+  "private": true,
+  "scripts": {"build": "node scripts/build.cjs", "test": "node scripts/check-exports.cjs && node scripts/check-image-tools.cjs"},
+  "dependencies": {"heic-to": "1.6.7"}
+}

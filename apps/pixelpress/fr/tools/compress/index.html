@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compresser des images en ligne - PixelPress</title>
+<meta name="description" content="Fixez une taille maximale, par exemple 500 Ko. PixelPress ajuste la qualité et les dimensions si nécessaire, puis vérifie la taille réelle.">
+<meta name="theme-color" content="#f6f7fb">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pixelpress-ebon.vercel.app/fr/tools/compress/">
+<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/tools/compress/">
+<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/de/tools/compress/">
+<link rel="alternate" hreflang="fr" href="https://pixelpress-ebon.vercel.app/fr/tools/compress/">
+<link rel="alternate" hreflang="es" href="https://pixelpress-ebon.vercel.app/es/tools/compress/">
+<link rel="alternate" hreflang="x-default" href="https://pixelpress-ebon.vercel.app/tools/compress/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compresser des images en ligne - PixelPress">
+<meta property="og:description" content="Fixez une taille maximale, par exemple 500 Ko. PixelPress ajuste la qualité et les dimensions si nécessaire, puis vérifie la taille réelle.">
+<meta property="og:url" content="https://pixelpress-ebon.vercel.app/fr/tools/compress/">
+<meta property="og:site_name" content="PixelPress">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<script src="/assets/theme.js"></script>
+<script defer src="/assets/pwa.js"></script>
+<script defer src="/assets/config.js"></script>
+<script defer src="/assets/privacy.js"></script>
+<script defer src="/assets/network.js"></script><script defer src="/assets/network-links.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Aller au contenu</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="/fr/"><span class="logo" aria-hidden="true">p</span><span>pixelpress</span></a>
+<div class="header-actions"><span class="private-badge"><span aria-hidden="true">●</span> Traitement local</span>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer le thème sombre" aria-pressed="false">☾</button>
+<nav class="language" aria-label="Langue"><a href="/tools/compress/" lang="en" hreflang="en" >EN</a><a href="/de/tools/compress/" lang="de" hreflang="de" >DE</a><a href="/fr/tools/compress/" lang="fr" hreflang="fr" aria-current=page>FR</a><a href="/es/tools/compress/" lang="es" hreflang="es" >ES</a></nav></div>
+</div></header>
+<main id="main" class="main" data-preset="compress">
+<section class="intro"><h1>Compresser des images en ligne</h1><p>Fixez une taille maximale, par exemple 500 Ko. PixelPress ajuste la qualité et les dimensions si nécessaire, puis vérifie la taille réelle.</p></section>
+<div class="workspace"><div class="workspace-left">
+<section class="drop card" id="drop" aria-labelledby="dropTitle">
+<div class="upload-mark" aria-hidden="true">↑</div><h2 id="dropTitle">Déposez vos images ici</h2>
+<p>Glissez-déposez, choisissez des fichiers ou importez un dossier.</p>
+<div class="upload-buttons"><button class="primary" id="choose" type="button">Choisir des images</button><button class="secondary" id="chooseFolder" type="button">Choisir un dossier</button></div>
+<input id="files" type="file" accept=".jpg,.jpeg,.png,.webp,.avif,.bmp,.heic,.heif,image/*" multiple hidden><input id="folderFiles" type="file" webkitdirectory multiple hidden>
+<small>JPG · PNG · WebP · AVIF · BMP · HEIC · jusqu&#x27;à 40 Mo par image</small>
+<p class="note">L&#x27;import inclut les sous-dossiers. Seules les images compatibles sont exportées.</p>
+</section>
+<section class="queue" aria-labelledby="queueTitle"><div class="section-title"><h2 id="queueTitle">Vos images <span class="count" id="count">0</span></h2><button id="clear" class="text-button">Tout effacer</button></div>
+<div class="queue-actions"><button id="selectAll" class="text-button">Tout sélectionner</button><button id="selectNone" class="text-button">Désélectionner tout</button><button id="sortNames" class="text-button">Trier par nom</button></div>
+<details class="rename-panel card"><summary>Renommer en lot</summary><div class="field"><label for="renameMode">Modèle de nom</label><select id="renameMode"><option value="keep">Conserver les noms</option><option value="prefix">Préfixe + nom original</option><option value="sequence">Préfixe + numéro</option></select></div><div class="field-grid"><div class="field"><label for="renamePrefix">Préfixe</label><input id="renamePrefix" value="image" maxlength="100"></div><div class="field"><label for="renameStart">Numéro initial</label><input type="number" id="renameStart" min="0" max="999999" value="1"></div></div><button id="applyRename" class="secondary wide">Appliquer les noms</button><small>Les noms changent uniquement au téléchargement ; originaux et dossiers sont conservés. Faites glisser les lignes par la poignée.</small></details>
+<div id="list"></div><div id="summary" class="notice" hidden></div><div id="message" role="status" aria-live="polite"></div><section id="downloadReady" class="notice" hidden></section>
+</section>
+</div><div class="workspace-right"><section class="settings card" aria-labelledby="settingsTitle"><h2 id="settingsTitle">Compression et conversion</h2>
+<div class="field"><label for="quickPreset">Réglages rapides</label><select id="quickPreset"><option value="">Réglages personnalisés</option><option value="web">Web · WebP, 1280 px</option><option value="email">E-mail · JPG, max. 500 Ko</option><option value="detail">Haute qualité · JPG, taille originale</option><option value="alpha">Transparence · PNG</option></select></div>
+<div class="field"><label for="format">Format de sortie</label><select id="format"><option value="image/webp">WebP · recommandé</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+<div class="field"><label for="quality">Qualité <output id="qvalue" for="quality">80%</output></label><input id="quality" type="range" min="10" max="100" value="80"><small id="qhint"></small></div>
+<div class="field" id="presetDimensions"><label for="size">Longueur maximale du côté</label><select id="size"><option value="0">Conserver la taille d&#x27;origine</option><option value="2560">2560 px</option><option value="1920">1920 px · Full HD</option><option value="1280">1280 px</option><option value="800">800 px</option></select><small>Les proportions sont conservées. Pas d&#x27;agrandissement.</small></div>
+<div class="field"><label for="dimensionMode">Dimensions</label><select id="dimensionMode"><option value="preset">Côté maximal</option><option value="custom">Largeur / hauteur personnalisées</option></select></div>
+<div id="customDimensions" hidden><div class="field-grid"><div class="field"><label for="customWidth">Largeur (px)</label><input id="customWidth" type="number" min="1" max="12000" placeholder="Auto"></div><div class="field"><label for="customHeight">Hauteur (px)</label><input id="customHeight" type="number" min="1" max="12000" placeholder="Auto"></div></div><label class="check-line"><input id="keepRatio" type="checkbox" checked>Conserver les proportions</label><label class="check-line"><input id="allowUpscale" type="checkbox">Autoriser l’agrandissement</label></div>
+<div class="field"><label for="targetKB">Taille maximale (Ko)</label><input id="targetKB" type="number" min="1" max="40960" placeholder="Facultatif, ex. 500"><small>La qualité est réduite d’abord. La taille réelle est vérifiée.</small><label class="check-line"><input id="targetShrink" type="checkbox" checked>Autoriser la réduction des dimensions</label></div>
+<details class="transform-panel"><summary>Rotation, miroir et fond</summary><div class="field-grid"><div class="field"><label for="rotation">Rotation horaire</label><select id="rotation"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div><div class="field"><label for="jpgBackground">Fond JPG</label><input id="jpgBackground" type="color" value="#ffffff"></div></div><label class="check-line"><input id="flipX" type="checkbox">Miroir horizontal</label><label class="check-line"><input id="flipY" type="checkbox">Miroir vertical</label><small>S&#x27;applique aux images converties, pas aux PDF d&#x27;originaux.</small></details>
+<button id="run" class="primary wide" disabled>Compresser les images →</button>
+<p class="note">Les images restent sur votre appareil. Aucun envoi.</p></section>
+<section class="exports card" aria-labelledby="exportTitle"><h2 id="exportTitle">Export et téléchargement</h2>
+<h3>ZIP</h3><div class="field"><label for="zipMode">Contenu de l&#x27;archive</label><select id="zipMode"><option value="results">Résultats, sinon images d&#x27;origine</option><option value="completed">Images converties uniquement</option><option value="originals">Images d&#x27;origine uniquement</option><option value="renamed">Originaux renommés</option></select><small>Toutes les images chargées ; dossiers et noms conservés.</small></div>
+<button id="zip" class="secondary wide" disabled>Télécharger ZIP</button><button id="report" class="secondary wide" disabled>Télécharger le rapport CSV</button>
+<hr><h3>PDF</h3><div class="pdf-fields"><div class="field"><label for="pdfLayout">Images par page A4</label><select id="pdfLayout"><option>1</option><option>2</option><option>4</option><option>6</option><option>9</option></select></div><div class="field"><label for="pdfOrientation">Orientation</label><select id="pdfOrientation"><option value="portrait">Portrait</option><option value="landscape">Paysage</option></select></div><div class="field"><label for="pdfResolution">Résolution</label><select id="pdfResolution"><option value="150">150 dpi</option><option value="300">300 dpi</option></select></div></div>
+<small>Utilise les originaux sélectionnés dans l&#x27;ordre de la liste, pages A4 blanches avec marges de 10 mm.</small>
+<p id="pdfCount" class="note" aria-live="polite"></p><button class="primary wide" id="pdf" disabled>Télécharger PDF</button><button class="secondary wide" id="folderPDF" disabled>Un PDF par dossier en ZIP</button><small>Chaque dossier reçoit un PDF de ses images directement contenues et sélectionnées.</small></section>
+</div></div>
+<section class="explainer" aria-labelledby="howTitle"><h2 id="howTitle">Comment optimiser vos images</h2><div class="feature-grid"><article><h3>Compresser et redimensionner</h3><p>Choisissez WebP ou JPG pour ajuster la compression, ou réduisez les dimensions. PNG est sans perte et ne devient pas toujours plus petit.</p></article><article><h3>Convertir les formats</h3><p>Convertissez JPG, PNG, WebP, AVIF ou BMP compatibles vers WebP, JPG ou PNG. AVIF dépend du navigateur. JPG utilise un fond blanc.</p></article><article><h3>Organiser et exporter en lot</h3><p>Importez des dossiers, réordonnez ou sélectionnez les images, comparez les résultats et exportez en ZIP ou PDF. Le réencodage supprime les métadonnées ; les originaux sont inchangés.</p></article></div>
+<p class="note">HEIC est décodé localement avec un décodeur facultatif. Les animations ne sont pas prises en charge ; les grands lots dépendent de la mémoire.</p></section>
+<section class="explainer"><h2>Outils d’image</h2><nav class="tool-links"><a href="/fr/tools/compress/">Compresser des images en ligne</a><a href="/fr/tools/resize/">Redimensionner des images en ligne</a><a href="/fr/tools/heic-to-jpg/">Convertir HEIC en JPG</a><a href="/fr/tools/jpg-to-webp/">Convertir JPG en WebP</a><a href="/fr/tools/webp-to-jpg/">Convertir WebP en JPG</a><a href="/fr/tools/images-to-pdf/">Convertir des images en PDF</a></nav></section></main>
+<dialog id="preview" aria-labelledby="compareTitle"><div class="dialog-title"><h2 id="compareTitle">Comparer les images</h2><button class="secondary" id="close">Fermer</button></div><div class="compare"><figure><figcaption>Original</figcaption><img id="before" alt="Image d&#x27;origine"></figure><figure><figcaption>Résultat</figcaption><img id="after" alt="Image convertie"></figure></div></dialog>
+<script defer src="/assets/image-tools.js"></script><script defer src="/assets/heic.js"></script><script defer src="/assets/exports.js"></script><script defer src="/assets/app.js"></script>
+
+<footer class="footer"><div><strong>pixelpress</strong><span>Outils d&#x27;image privés.</span></div><nav aria-label="Mentions légales"><a data-network-link="hub" hidden>Tools</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="/fr/privacy.html">Confidentialité</a><a href="/fr/imprint.html">Mentions légales</a><button type="button" class="text-button" data-privacy-settings>Paramètres de confidentialité</button><button type="button" class="text-button" id="installApp" hidden>Installer l’application</button></nav></footer>
+<dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
+<h2 id="privacyTitle">Paramètres de confidentialité</h2><p id="privacyDescription"></p>
+<div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">Refuser les statistiques facultatives</button><button type="button" class="secondary" id="allowAnalytics">Autoriser les statistiques facultatives</button><button type="button" class="text-button" id="closePrivacy">Fermer</button></div>
+<a href="/fr/privacy.html">Lire notre politique de confidentialité</a></dialog>
+<section id="consentBanner" class="consent-banner" hidden aria-labelledby="consentTitle"><div><h2 id="consentTitle">Statistiques facultatives</h2><p>Nous souhaitons mesurer les visites pour améliorer ce site. Aucun contenu ni nom de fichier n&#x27;est envoyé. Vous pouvez refuser et utiliser tous les outils.</p><a href="/fr/privacy.html">Détails de confidentialité</a></div><div class="consent-actions"><button class="secondary" id="bannerReject">Refuser</button><button class="secondary" id="bannerAccept">Autoriser les statistiques</button></div></section>
+</body></html>
