@@ -62,7 +62,7 @@ def build(lang):
 <header id="suiteHeader" class="suite-header"></header>'''
     def footer():
         return f'''
-<footer class="footer"><div><strong>pixelpress</strong><span>{t("Private image tools.","Private Bildwerkzeuge.")}</span></div><nav aria-label="{t("Legal","Rechtliches")}"><a data-network-link="hub" hidden>Tools</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="{home}privacy.html">{t("Privacy","Datenschutz")}</a><a href="{home}imprint.html">{t("Legal notice","Impressum")}</a><button type="button" class="text-button" data-privacy-settings>{t("Privacy settings","Datenschutzeinstellungen")}</button><button type="button" class="text-button" id="installApp" hidden>{t("Install app","App installieren","Installer l’application","Instalar aplicación")}</button></nav></footer>
+<footer class="footer"><div><strong>pixelpress</strong><span>{t("Private image tools.","Private Bildwerkzeuge.")}</span></div><nav aria-label="{t("Legal","Rechtliches")}"><a class="suite-hub-return" data-network-link="hub" data-hub-return href="https://tool-suite-hub.vercel.app/">{t("Back to all tools","Zur Tool-Übersicht","Tous les outils","Todas las herramientas")}</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="{home}privacy.html">{t("Privacy","Datenschutz")}</a><a href="{home}imprint.html">{t("Legal notice","Impressum")}</a><button type="button" class="text-button" data-privacy-settings>{t("Privacy settings","Datenschutzeinstellungen")}</button><button type="button" class="text-button" id="installApp" hidden>{t("Install app","App installieren","Installer l’application","Instalar aplicación")}</button></nav></footer>
 </body></html>'''
     page = head(title, description, home) + header() + f'''
 <main id="main" class="main">

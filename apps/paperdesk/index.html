@@ -76,7 +76,7 @@
         <div id="paper" class="paper"><canvas id="pdfCanvas"></canvas><canvas id="editCanvas"></canvas><div id="selectionBox" class="selection-box" hidden><span id="resizeHandle" class="resize-handle"></span></div></div>
       </div>
     </div>
-    <div class="statusbar"><span id="status" role="status" aria-live="polite" data-t="ready">Ready</span><span id="dimensions"></span><nav class="tool-network" aria-label="Related tools"><a data-network-link="hub" hidden>Tools</a><a data-network-link="pixelpress" hidden>PixelPress</a></nav></div>
+    <div class="statusbar"><span id="status" role="status" aria-live="polite" data-t="ready">Ready</span><span id="dimensions"></span></div>
   </main>
   <aside class="sidebar inspector" id="inspector">
     <div class="panel-heading"><h2 data-t="properties">Properties</h2><span class="inspector-dot"></span></div>
@@ -108,6 +108,7 @@
     <section class="panel-section tools-settings" id="toolSettings" hidden><h3 data-t="toolOptions">Tool options</h3><label for="defaultColor" data-t="color">Color</label><input id="defaultColor" type="color" value="#34465c"><label for="defaultStroke" data-t="stroke">Stroke width</label><input id="defaultStroke" type="range" min="1" max="20" value="3"><p class="muted" id="toolHint"></p></section>
   </aside>
 </div>
+<footer class="suite-tool-footer"><nav class="suite-footer-links" aria-label="Tools"><a class="suite-hub-return" data-network-link="hub" data-hub-return href="https://tool-suite-hub.vercel.app/">Zur Tool-Übersicht</a><a data-network-link="pixelpress" href="https://pixelpress-ebon.vercel.app/">PixelPress</a></nav></footer>
 <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple hidden><input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
 <dialog id="signatureDialog"><div class="dialog-heading"><div><h2 data-t="createSignature">Create signature</h2><p data-t="signatureInfo">A visual signature, not a certificate-based digital signature.</p></div><button class="square close-dialog" aria-label="Close">×</button></div>
 <div class="tabs"><button class="active" data-sign-mode="draw" data-t="drawSign">Draw</button><button data-sign-mode="type" data-t="typeSign">Type</button><button data-sign-mode="image" data-t="uploadSign">Image</button></div>

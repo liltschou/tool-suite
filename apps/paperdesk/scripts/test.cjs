@@ -26,6 +26,7 @@ const fs=require("fs"),path=require("path"),assert=require("assert").strict,{pat
  const hist=new m.History();hist.record({pages:[p1]});const old=hist.undo({pages:[p1,p2]});assert.equal(old.pages.length,1);assert.equal(hist.redo(old).pages.length,2);
  assert.equal(m.exportName("a/b.pdf"),"a-b.pdf");assert.equal(m.exportName(""),"paperdesk-edited.pdf");
  const html=fs.readFileSync(path.join(root,"index.html"),"utf8"),js=fs.readFileSync(path.join(root,"assets/app.mjs"),"utf8");
+ assert.match(html,/<footer[^>]*>.*data-network-link="hub" data-hub-return/s);
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(new Set(ids).size,ids.length);
  const missing=[...js.matchAll(/\$\("([A-Za-z0-9]+)"\)/g)].map(m=>m[1]).filter(x=>!ids.includes(x));assert.deepEqual(missing,[]);
  assert.ok(!/<script[^>]+src="https?:/i.test(html));assert.ok(!/https?:\/\//.test(js));

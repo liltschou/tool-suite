@@ -18,6 +18,7 @@
   es:{nav:"Aplicaciones",language:"Idioma",theme:"Cambiar tema",private:"Local · sin carga",privacy:"Privacidad",privacyTitle:"Privacidad y ajustes",close:"Cerrar",details:"Más información",tracking:"Las estadísticas están desactivadas. No se carga seguimiento.",prefs:"El idioma y el tema elegidos se guardan localmente. No se suben archivos.",pending:"Enlace no configurado"}
  };
  const words=()=>dictionary[language]||dictionary.de;
+ const hubLabel=()=>({de:"Zur Tool-Übersicht",en:"Back to all tools",fr:"Tous les outils",es:"Todas las herramientas"})[language]||"Zur Tool-Übersicht";
  function safeBase(id){
   if(local&&ports[id])return "http://127.0.0.1:"+ports[id]+"/";
   try{const u=new URL(network[id]);return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch{return ""}
@@ -47,7 +48,7 @@
  function updateLinks(){
   for(const a of document.querySelectorAll("[data-network-link]")){
    const id=a.dataset.networkLink,href=link(id);a.hidden=!href;
-   if(href){a.href=href;a.textContent=labels[id]||id}
+   if(href){a.href=href;a.textContent=id==="hub"&&a.hasAttribute("data-hub-return")?hubLabel():labels[id]||id}
   }
  }
  function openPrivacy(){
@@ -59,6 +60,7 @@
   actions.append(details,close);dialog.append(title,p,state,actions);document.body.append(dialog);dialog.showModal();
  }
  function render(){
+  updateLinks();
   const host=document.getElementById("suiteHeader");if(!host)return;
   const t=words();host.className="suite-header";const inner=element("div","suite-header-inner");
   const brand=element("a","suite-brand"),mark=element("span","suite-mark",app==="hub"?"▦":app==="pixelpress"?"p":"P");
@@ -76,7 +78,6 @@
   const names={de:"Deutsch",en:"English",fr:"Français",es:"Español"};
   for(const code of languages){const opt=element("option","",names[code]);opt.value=code;select.append(opt)}select.value=language;select.onchange=()=>setLanguage(select.value);
   controls.append(localBadge,privacy,themeBtn,select);inner.append(brand,nav,controls);host.replaceChildren(inner);
-  updateLinks();
  }
  window.Suite={get language(){return language},get theme(){return theme},link,setLanguage,setTheme,openPrivacy,analyticsEnabled:false};
  document.addEventListener("DOMContentLoaded",()=>{
