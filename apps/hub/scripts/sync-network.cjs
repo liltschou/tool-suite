@@ -7,5 +7,5 @@ for(let i=0;i<arg.length;i+=2){const key=arg[i].replace(/^--/,""),value=arg[i+1]
 const text="window.TOOL_NETWORK = Object.freeze("+JSON.stringify(config,null,2)+");\n";
 const targets=[root,path.resolve(root,"../pixelpress"),path.resolve(root,"../paperdesk")];
 for(const target of targets){assert(fs.existsSync(path.join(target,"assets")),"Missing assets: "+target);fs.writeFileSync(path.join(target,"assets/network.js"),text,"utf8");if(target!==root)fs.copyFileSync(path.join(root,"assets/network-links.js"),path.join(target,"assets/network-links.js"))}
-console.log("Network configuration updated in all three projects. Review, commit and push each branch independently.");
+console.log("Network configuration updated in all three projects. Review, commit and push the monorepo changes together.");
 

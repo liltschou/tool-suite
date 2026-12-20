@@ -42,4 +42,4 @@ Für kommerzielle Nutzung Hosting-Tarif und rechtliche Anforderungen gesondert p
 - Schnellprofile Web, E-Mail, hohe JPG-Qualität und PNG-Transparenz.
 - Drehung/Spiegelung und JPG-Hintergrundfarbe für konvertierte Dateien; Original-PDF-Export bleibt aus Originalen.
 - ZIP nur mit konvertierten Dateien; CSV-Bericht mit tatsächlichen Größen, Einsparung, Maße und Zielerreichung (keine Ziel-Erfolgsmeldung ohne Ziel).
-- Links zu den anderen Tools über assets/network.js und network-links.js. Die bestätigte Hub-URL wird nach dessen Deployment mit toolhub/scripts/sync-network.cjs gesetzt.
+- Links zu den anderen Tools über assets/network.js und network-links.js. Die bestätigte Hub-URL wird nach dessen Deployment mit apps/hub/scripts/sync-network.cjs (vom Monorepo-Stammordner) gesetzt.

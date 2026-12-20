@@ -50,7 +50,7 @@ Automatisierte Modelltests, DOM-ID-Checks und ein Mock-DOM-Ablauftest; bei insta
 
 ## Hosting
 
-`vercel.json` definiert den statischen Build und eine Content Security Policy. Ein neues, separates GitHub-Repository anlegen, diesen Projektordner auf GitHub pushen und in Vercel importieren. Vercel baut `dist/`. Kein Backend, keine Environment Variables nötig.
+`vercel.json` definiert den statischen Build und eine Content Security Policy. Das gemeinsame GitHub-Repository tool-suite in Vercel importieren und apps/paperdesk als Root Directory festlegen. Vercel baut `dist/`. Kein Backend, keine Environment Variables nötig.
 
 ## Hub & page tools preview
 
