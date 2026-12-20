@@ -1,0 +1,6 @@
+node_modules/
+.vercel/
+dist/
+*.log
+# Hub local settings are intentionally not committed as environment variables.
+# The shared URL configuration is versioned in assets/network.js.
