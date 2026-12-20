@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark" data-app="pixelpress">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad – PixelPress</title>
 <meta name="description" content="Privacidad">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#10171e">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://pixelpress-ebon.vercel.app/es/privacy.html">
-<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/privacy.html">
-<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/de/privacy.html">
+<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/en/privacy.html">
+<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/privacy.html">
 <link rel="alternate" hreflang="fr" href="https://pixelpress-ebon.vercel.app/fr/privacy.html">
 <link rel="alternate" hreflang="es" href="https://pixelpress-ebon.vercel.app/es/privacy.html">
 <link rel="alternate" hreflang="x-default" href="https://pixelpress-ebon.vercel.app/privacy.html">
@@ -24,30 +24,19 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
-<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/suite/suite.css">
+<script src="/assets/suite/config.js"></script><script src="/assets/suite/suite.js"></script>
 <script defer src="/assets/pwa.js"></script>
-<script defer src="/assets/config.js"></script>
-<script defer src="/assets/privacy.js"></script>
-<script defer src="/assets/network.js"></script><script defer src="/assets/network-links.js"></script>
+
 </head>
 <body>
 <a href="#main" class="skip">Ir al contenido</a>
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="/es/"><span class="logo" aria-hidden="true">p</span><span>pixelpress</span></a>
-<div class="header-actions"><span class="private-badge"><span aria-hidden="true">●</span> Procesamiento local</span>
-<button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar modo oscuro" aria-pressed="false">☾</button>
-<nav class="language" aria-label="Idioma"><a href="/privacy.html" lang="en" hreflang="en" >EN</a><a href="/de/privacy.html" lang="de" hreflang="de" >DE</a><a href="/fr/privacy.html" lang="fr" hreflang="fr" >FR</a><a href="/es/privacy.html" lang="es" hreflang="es" aria-current=page>ES</a></nav></div>
-</div></header><main class="main legal" id="main"><h1>Privacidad</h1><p class="draft">Borrador, no es un aviso legal definitivo. Completa y revisa los datos antes de publicar.</p><h2>Responsable y contacto</h2><p>[Nombre, dirección y correo del operador]</p>
+<header id="suiteHeader" class="suite-header"></header><main class="main legal" id="main"><h1>Privacidad</h1><p class="draft">Borrador, no es un aviso legal definitivo. Completa y revisa los datos antes de publicar.</p><h2>Responsable y contacto</h2><p>[Nombre, dirección y correo del operador]</p>
 <h2>Procesamiento local de archivos</h2><p>Los archivos seleccionados se procesan en tu navegador; no se suben contenidos ni nombres. Los resultados permanecen en memoria hasta borrarlos o cerrar la página.</p>
 <h2>Hosting</h2><p>El sitio se sirve mediante Vercel. Los datos de conexión como IP, hora y datos del dispositivo o navegador pueden procesarse para prestar el servicio y garantizar seguridad. Confirma los datos del proveedor, conservación, base jurídica, destinatarios y garantías de transferencia antes de publicar.</p>
 <h2>Cookies y almacenamiento del navegador</h2><p>Las herramientas no requieren cookies de seguimiento. Cada idioma tiene su URL. Si se configuran análisis opcionales, tu decisión se guarda localmente y puedes modificarla o retirarla en los ajustes.</p>
 <h2>Tema y uso sin conexión</h2><p>El tema elegido se recuerda en el dispositivo. La aplicación instalada puede almacenar archivos públicos sin conexión, nunca imágenes, nombres ni documentos exportados.</p>
 <h2>Análisis opcionales</h2><p>Los análisis están desactivados en este borrador. Vercel Web Analytics solo debe cargarse tras el consentimiento. Mide visitas y datos técnicos, sin imágenes ni nombres de archivo. Completa los detalles antes de activar.</p>
 <h2>Tus derechos</h2><p>Según las circunstancias, el RGPD contempla acceso, rectificación, supresión, limitación, portabilidad, oposición, retirada del consentimiento y reclamación ante una autoridad competente. Añadir los datos del responsable y de la autoridad.</p><a href="/es/">Volver a la herramienta</a></main>
-<footer class="footer"><div><strong>pixelpress</strong><span>Herramientas de imagen privadas.</span></div><nav aria-label="Información legal"><a data-network-link="hub" hidden>Tools</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="/es/privacy.html">Privacidad</a><a href="/es/imprint.html">Aviso legal</a><button type="button" class="text-button" data-privacy-settings>Ajustes de privacidad</button><button type="button" class="text-button" id="installApp" hidden>Instalar aplicación</button></nav></footer>
-<dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
-<h2 id="privacyTitle">Ajustes de privacidad</h2><p id="privacyDescription"></p>
-<div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">Rechazar análisis opcionales</button><button type="button" class="secondary" id="allowAnalytics">Permitir análisis opcionales</button><button type="button" class="text-button" id="closePrivacy">Cerrar</button></div>
-<a href="/es/privacy.html">Leer nuestra política de privacidad</a></dialog>
-<section id="consentBanner" class="consent-banner" hidden aria-labelledby="consentTitle"><div><h2 id="consentTitle">Análisis web opcionales</h2><p>Queremos medir las visitas para mejorar el sitio. No se envían contenidos ni nombres de archivo. Puedes rechazar y usar todas las herramientas.</p><a href="/es/privacy.html">Detalles de privacidad</a></div><div class="consent-actions"><button class="secondary" id="bannerReject">Rechazar</button><button class="secondary" id="bannerAccept">Permitir análisis</button></div></section>
+<footer class="footer"><div><strong>pixelpress</strong><span>Herramientas de imagen privadas.</span></div><nav aria-label="Información legal"><a class="suite-hub-return" data-network-link="hub" data-hub-return href="https://tool-suite-hub.vercel.app/">Todas las herramientas</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="/es/privacy.html">Privacidad</a><a href="/es/imprint.html">Aviso legal</a><button type="button" class="text-button" data-privacy-settings>Ajustes de privacidad</button><button type="button" class="text-button" id="installApp" hidden>Instalar aplicación</button></nav></footer>
 </body></html>

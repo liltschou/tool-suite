@@ -57,3 +57,7 @@ Automatisierte Modelltests, DOM-ID-Checks und ein Mock-DOM-Ablauftest; bei insta
 - Seitenbereiche wie 1,3-5,8 markieren, danach alle bestehenden Auswahlaktionen verwenden.
 - Seitennummern und textbasierte Wasserzeichen auf allen oder ausgewählten Seiten in einem einzigen Undo-Schritt einfügen. Sie sind normale bearbeitbare Textobjekte; rotierte Textmarkierungen werden visuell exportiert. Keine sichere Schwärzung oder Kopierschutz.
 - Link zu PixelPress in der Statusleiste; Hub-Link nach bestätigter Hub-URL.
+
+## PDF-Formulare
+
+Interaktive AcroForm-Felder werden erkannt; Textfelder, Checkboxen, Radio-Buttons und Auswahllisten können über den Formular-Dialog lokal bearbeitet werden. Bei Export eines vollständigen Dokuments in Originalreihenfolge bleibt das Formular interaktiv. Beim Zusammenführen, Extrahieren oder Umsortieren werden Formulare vor dem Kopieren der Seiten flach gerendert. XFA, Formular-OCR, digitale Zertifikatssignaturen und komplexe PDF-Spezialfälle sind nicht Teil dieser Funktion.

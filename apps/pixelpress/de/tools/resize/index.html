@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark" data-app="pixelpress">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilder online verkleinern - PixelPress</title>
 <meta name="description" content="Gib Breite, Höhe oder beides an. Standardmäßig bleiben die Proportionen erhalten; Verzerren und Hochskalieren sind optional.">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#10171e">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://pixelpress-ebon.vercel.app/de/tools/resize/">
-<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/tools/resize/">
-<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/de/tools/resize/">
+<link rel="canonical" href="https://pixelpress-ebon.vercel.app/tools/resize/">
+<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/en/tools/resize/">
+<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/tools/resize/">
 <link rel="alternate" hreflang="fr" href="https://pixelpress-ebon.vercel.app/fr/tools/resize/">
 <link rel="alternate" hreflang="es" href="https://pixelpress-ebon.vercel.app/es/tools/resize/">
 <link rel="alternate" hreflang="x-default" href="https://pixelpress-ebon.vercel.app/tools/resize/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bilder online verkleinern - PixelPress">
 <meta property="og:description" content="Gib Breite, Höhe oder beides an. Standardmäßig bleiben die Proportionen erhalten; Verzerren und Hochskalieren sind optional.">
-<meta property="og:url" content="https://pixelpress-ebon.vercel.app/de/tools/resize/">
+<meta property="og:url" content="https://pixelpress-ebon.vercel.app/tools/resize/">
 <meta property="og:site_name" content="PixelPress">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
@@ -24,20 +24,14 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
-<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/suite/suite.css">
+<script src="/assets/suite/config.js"></script><script src="/assets/suite/suite.js"></script>
 <script defer src="/assets/pwa.js"></script>
-<script defer src="/assets/config.js"></script>
-<script defer src="/assets/privacy.js"></script>
-<script defer src="/assets/network.js"></script><script defer src="/assets/network-links.js"></script>
+
 </head>
 <body>
 <a href="#main" class="skip">Zum Inhalt springen</a>
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="/de/"><span class="logo" aria-hidden="true">p</span><span>pixelpress</span></a>
-<div class="header-actions"><span class="private-badge"><span aria-hidden="true">●</span> Lokale Verarbeitung</span>
-<button id="themeToggle" class="theme-toggle" type="button" aria-label="Dunkelmodus umschalten" aria-pressed="false">☾</button>
-<nav class="language" aria-label="Sprache"><a href="/tools/resize/" lang="en" hreflang="en" >EN</a><a href="/de/tools/resize/" lang="de" hreflang="de" aria-current=page>DE</a><a href="/fr/tools/resize/" lang="fr" hreflang="fr" >FR</a><a href="/es/tools/resize/" lang="es" hreflang="es" >ES</a></nav></div>
-</div></header>
+<header id="suiteHeader" class="suite-header"></header>
 <main id="main" class="main" data-preset="resize">
 <section class="intro"><h1>Bilder online verkleinern</h1><p>Gib Breite, Höhe oder beides an. Standardmäßig bleiben die Proportionen erhalten; Verzerren und Hochskalieren sind optional.</p></section>
 <div class="workspace"><div class="workspace-left">
@@ -74,14 +68,9 @@
 </div></div>
 <section class="explainer" aria-labelledby="howTitle"><h2 id="howTitle">So optimierst du Bilder</h2><div class="feature-grid"><article><h3>Komprimieren &amp; verkleinern</h3><p>Wähle WebP oder JPG für einstellbare Kompression oder reduziere die Kantenlänge. PNG wird verlustfrei kodiert und kann größer werden.</p></article><article><h3>Bildformate konvertieren</h3><p>Konvertiere kompatible JPG-, PNG-, WebP-, AVIF- oder BMP-Dateien zu WebP, JPG oder PNG. AVIF ist browserabhängig. JPG erhält einen weißen Hintergrund.</p></article><article><h3>Stapelweise organisieren und exportieren</h3><p>Ordner importieren, Bilder sortieren oder markieren, Ergebnisse vergleichen und als ZIP oder PDF exportieren. Beim Neukodieren werden Metadaten entfernt; Originale bleiben unverändert.</p></article></div>
 <p class="note">HEIC wird lokal mit einem optionalen Decoder gelesen. Animierte Bilder werden nicht unterstützt; große Stapel hängen vom Gerätespeicher ab.</p></section>
-<section class="explainer"><h2>Bildwerkzeuge</h2><nav class="tool-links"><a href="/de/tools/compress/">Bilder online komprimieren</a><a href="/de/tools/resize/">Bilder online verkleinern</a><a href="/de/tools/heic-to-jpg/">HEIC in JPG umwandeln</a><a href="/de/tools/jpg-to-webp/">JPG in WebP umwandeln</a><a href="/de/tools/webp-to-jpg/">WebP in JPG umwandeln</a><a href="/de/tools/images-to-pdf/">Bilder als PDF speichern</a></nav></section></main>
+<section class="explainer"><h2>Bildwerkzeuge</h2><nav class="tool-links"><a href="/tools/compress/">Bilder online komprimieren</a><a href="/tools/resize/">Bilder online verkleinern</a><a href="/tools/heic-to-jpg/">HEIC in JPG umwandeln</a><a href="/tools/jpg-to-webp/">JPG in WebP umwandeln</a><a href="/tools/webp-to-jpg/">WebP in JPG umwandeln</a><a href="/tools/images-to-pdf/">Bilder als PDF speichern</a></nav></section></main>
 <dialog id="preview" aria-labelledby="compareTitle"><div class="dialog-title"><h2 id="compareTitle">Bilder vergleichen</h2><button class="secondary" id="close">Schließen</button></div><div class="compare"><figure><figcaption>Original</figcaption><img id="before" alt="Originalbild"></figure><figure><figcaption>Ergebnis</figcaption><img id="after" alt="Konvertiertes Bild"></figure></div></dialog>
 <script defer src="/assets/image-tools.js"></script><script defer src="/assets/heic.js"></script><script defer src="/assets/exports.js"></script><script defer src="/assets/app.js"></script>
 
-<footer class="footer"><div><strong>pixelpress</strong><span>Private Bildwerkzeuge.</span></div><nav aria-label="Rechtliches"><a data-network-link="hub" hidden>Tools</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="/de/privacy.html">Datenschutz</a><a href="/de/imprint.html">Impressum</a><button type="button" class="text-button" data-privacy-settings>Datenschutzeinstellungen</button><button type="button" class="text-button" id="installApp" hidden>App installieren</button></nav></footer>
-<dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
-<h2 id="privacyTitle">Datenschutzeinstellungen</h2><p id="privacyDescription"></p>
-<div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">Optionale Analyse ablehnen</button><button type="button" class="secondary" id="allowAnalytics">Optionale Analyse erlauben</button><button type="button" class="text-button" id="closePrivacy">Schließen</button></div>
-<a href="/de/privacy.html">Datenschutzhinweise lesen</a></dialog>
-<section id="consentBanner" class="consent-banner" hidden aria-labelledby="consentTitle"><div><h2 id="consentTitle">Optionale Webanalyse</h2><p>Wir möchten Besuche messen, um die Website zu verbessern. Bildinhalte und Dateinamen werden nicht übertragen. Alle Werkzeuge bleiben auch bei Ablehnung verfügbar.</p><a href="/de/privacy.html">Datenschutzhinweise</a></div><div class="consent-actions"><button class="secondary" id="bannerReject">Ablehnen</button><button class="secondary" id="bannerAccept">Analyse erlauben</button></div></section>
+<footer class="footer"><div><strong>pixelpress</strong><span>Private Bildwerkzeuge.</span></div><nav aria-label="Rechtliches"><a class="suite-hub-return" data-network-link="hub" data-hub-return href="https://tool-suite-hub.vercel.app/">Zur Tool-Übersicht</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="/privacy.html">Datenschutz</a><a href="/imprint.html">Impressum</a><button type="button" class="text-button" data-privacy-settings>Datenschutzeinstellungen</button><button type="button" class="text-button" id="installApp" hidden>App installieren</button></nav></footer>
 </body></html>

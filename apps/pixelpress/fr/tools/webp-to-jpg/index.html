@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="dark" data-app="pixelpress">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Convertir WebP en JPG - PixelPress</title>
 <meta name="description" content="Convertissez les images WebP en JPEG pour la compatibilité. Les pixels transparents deviennent blancs.">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#10171e">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://pixelpress-ebon.vercel.app/fr/tools/webp-to-jpg/">
-<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/tools/webp-to-jpg/">
-<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/de/tools/webp-to-jpg/">
+<link rel="alternate" hreflang="en" href="https://pixelpress-ebon.vercel.app/en/tools/webp-to-jpg/">
+<link rel="alternate" hreflang="de" href="https://pixelpress-ebon.vercel.app/tools/webp-to-jpg/">
 <link rel="alternate" hreflang="fr" href="https://pixelpress-ebon.vercel.app/fr/tools/webp-to-jpg/">
 <link rel="alternate" hreflang="es" href="https://pixelpress-ebon.vercel.app/es/tools/webp-to-jpg/">
 <link rel="alternate" hreflang="x-default" href="https://pixelpress-ebon.vercel.app/tools/webp-to-jpg/">
@@ -24,20 +24,14 @@
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
-<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/suite/suite.css">
+<script src="/assets/suite/config.js"></script><script src="/assets/suite/suite.js"></script>
 <script defer src="/assets/pwa.js"></script>
-<script defer src="/assets/config.js"></script>
-<script defer src="/assets/privacy.js"></script>
-<script defer src="/assets/network.js"></script><script defer src="/assets/network-links.js"></script>
+
 </head>
 <body>
 <a href="#main" class="skip">Aller au contenu</a>
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="/fr/"><span class="logo" aria-hidden="true">p</span><span>pixelpress</span></a>
-<div class="header-actions"><span class="private-badge"><span aria-hidden="true">●</span> Traitement local</span>
-<button id="themeToggle" class="theme-toggle" type="button" aria-label="Changer le thème sombre" aria-pressed="false">☾</button>
-<nav class="language" aria-label="Langue"><a href="/tools/webp-to-jpg/" lang="en" hreflang="en" >EN</a><a href="/de/tools/webp-to-jpg/" lang="de" hreflang="de" >DE</a><a href="/fr/tools/webp-to-jpg/" lang="fr" hreflang="fr" aria-current=page>FR</a><a href="/es/tools/webp-to-jpg/" lang="es" hreflang="es" >ES</a></nav></div>
-</div></header>
+<header id="suiteHeader" class="suite-header"></header>
 <main id="main" class="main" data-preset="webp-to-jpg">
 <section class="intro"><h1>Convertir WebP en JPG</h1><p>Convertissez les images WebP en JPEG pour la compatibilité. Les pixels transparents deviennent blancs.</p></section>
 <div class="workspace"><div class="workspace-left">
@@ -78,10 +72,5 @@
 <dialog id="preview" aria-labelledby="compareTitle"><div class="dialog-title"><h2 id="compareTitle">Comparer les images</h2><button class="secondary" id="close">Fermer</button></div><div class="compare"><figure><figcaption>Original</figcaption><img id="before" alt="Image d&#x27;origine"></figure><figure><figcaption>Résultat</figcaption><img id="after" alt="Image convertie"></figure></div></dialog>
 <script defer src="/assets/image-tools.js"></script><script defer src="/assets/heic.js"></script><script defer src="/assets/exports.js"></script><script defer src="/assets/app.js"></script>
 
-<footer class="footer"><div><strong>pixelpress</strong><span>Outils d&#x27;image privés.</span></div><nav aria-label="Mentions légales"><a data-network-link="hub" hidden>Tools</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="/fr/privacy.html">Confidentialité</a><a href="/fr/imprint.html">Mentions légales</a><button type="button" class="text-button" data-privacy-settings>Paramètres de confidentialité</button><button type="button" class="text-button" id="installApp" hidden>Installer l’application</button></nav></footer>
-<dialog id="privacyDialog" class="privacy-dialog" aria-labelledby="privacyTitle">
-<h2 id="privacyTitle">Paramètres de confidentialité</h2><p id="privacyDescription"></p>
-<div class="privacy-actions"><button type="button" class="secondary" id="rejectAnalytics">Refuser les statistiques facultatives</button><button type="button" class="secondary" id="allowAnalytics">Autoriser les statistiques facultatives</button><button type="button" class="text-button" id="closePrivacy">Fermer</button></div>
-<a href="/fr/privacy.html">Lire notre politique de confidentialité</a></dialog>
-<section id="consentBanner" class="consent-banner" hidden aria-labelledby="consentTitle"><div><h2 id="consentTitle">Statistiques facultatives</h2><p>Nous souhaitons mesurer les visites pour améliorer ce site. Aucun contenu ni nom de fichier n&#x27;est envoyé. Vous pouvez refuser et utiliser tous les outils.</p><a href="/fr/privacy.html">Détails de confidentialité</a></div><div class="consent-actions"><button class="secondary" id="bannerReject">Refuser</button><button class="secondary" id="bannerAccept">Autoriser les statistiques</button></div></section>
+<footer class="footer"><div><strong>pixelpress</strong><span>Outils d&#x27;image privés.</span></div><nav aria-label="Mentions légales"><a class="suite-hub-return" data-network-link="hub" data-hub-return href="https://tool-suite-hub.vercel.app/">Tous les outils</a><a data-network-link="paperdesk" hidden>PaperDesk</a><a href="/fr/privacy.html">Confidentialité</a><a href="/fr/imprint.html">Mentions légales</a><button type="button" class="text-button" data-privacy-settings>Paramètres de confidentialité</button><button type="button" class="text-button" id="installApp" hidden>Installer l’application</button></nav></footer>
 </body></html>

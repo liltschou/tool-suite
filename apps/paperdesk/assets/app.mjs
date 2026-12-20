@@ -2,13 +2,15 @@ import {clamp,clone,uid,makePage,duplicatePage,moveSelected,movePage,rotation,fr
 import {renderOverlay,drawObject,textLines,fontString} from "./drawing.mjs";
 import {readSource,viewInfo,renderPage,textHit,createPDF,samplePDF} from "./pdf-engine.mjs";
 import {tr,translate,language} from "./i18n.mjs";
+import {normalizeValue,canKeepForm} from "./forms.mjs";
 const $=id=>document.getElementById(id), sources=new Map(),assets=new Map(),history=new History(35);
+let formEdits=[];
 let pages=[],activeId=null,selectedPages=new Set(),selectedId=null,tool="select",zoom=1,fitMode=true,scale=1,pixelScale=1,docName="",busy=false,gesture=null,renderVersion=0,thumbVersion=0,dragPageId=null,toastTimer=null,importMode="open",pendingAsset=null,thumbs=new Map(),downloaded=true;
 const status=(text)=>{$("status").textContent=text};
 function toast(text){$("toast").textContent=text;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,4200);status(text)}
 const active=()=>pages.find(p=>p.id===activeId),object=()=>active()?.objects.find(o=>o.id===selectedId);
-const snapshot=()=>({pages,activeId,selectedPages:[...selectedPages],selectedId,docName});
-function restore(s){pages=s.pages;activeId=s.activeId;selectedPages=new Set(s.selectedPages);selectedId=s.selectedId;docName=s.docName;downloaded=false;refresh(true)}
+const snapshot=()=>({pages,activeId,selectedPages:[...selectedPages],selectedId,docName,formEdits});
+function restore(s){pages=s.pages;activeId=s.activeId;selectedPages=new Set(s.selectedPages);selectedId=s.selectedId;docName=s.docName;formEdits=s.formEdits||[];thumbs.clear();downloaded=false;refresh(true)}
 function record(){history.record(snapshot());downloaded=false}
 function validActive(){if(!pages.some(p=>p.id===activeId))activeId=pages[0]?.id||null;if(!object())selectedId=null}
 function nameOf(p){return p.sourceId?sources.get(p.sourceId)?.name||tr("PDF","PDF"):tr("Blank page","Leere Seite")}
@@ -26,7 +28,7 @@ function updateControls(){
  const p=active(),has=!!p,idx=pages.indexOf(p);
  for(const id of ["openBtn","addBtn","blankBtn","welcomeOpen","welcomeBlank","demoBtn","appendPage"])$(id).disabled=busy;
  for(const btn of document.querySelectorAll("[data-tool]"))btn.disabled=busy||!has;
- for(const id of ["signBtn","imageBtn","quickImage","quickSign","allPages","noPages","pageMenuBtn","rangePage","stampPage","moveUp","moveDown","duplicatePage","rotatePage","extractPage","deletePage","exportBtn","zoomOut","zoomIn","zoomFit"])$(id).disabled=busy||!has;
+ for(const id of ["signBtn","formBtn","imageBtn","quickImage","quickSign","allPages","noPages","pageMenuBtn","rangePage","stampPage","moveUp","moveDown","duplicatePage","rotatePage","extractPage","deletePage","exportBtn","zoomOut","zoomIn","zoomFit"])$(id).disabled=busy||!has;
  $("prevBtn").disabled=busy||idx<=0;$("nextBtn").disabled=busy||idx<0||idx===pages.length-1;
  $("undoBtn").disabled=busy||!history.past.length;$("redoBtn").disabled=busy||!history.future.length;
  $("pageCount").textContent=pages.length;
@@ -42,7 +44,7 @@ function makeThumb(p,node,version){
  return (async()=>{
   try{
    const c=document.createElement("canvas"),ratio=Math.min(126/p.width,150/p.height,0.5);
-   await renderPage(sources.get(p.sourceId),p,c,ratio);
+   await renderPage(sources.get(p.sourceId),p,c,ratio,formEdits.filter(e=>e.sourceId===p.sourceId));
    if(version!==thumbVersion)return;
    const r=rotation(p.rotation),dim=frameSize(c.width,c.height,r),out=document.createElement("canvas");out.width=dim.width;out.height=dim.height;
    const ctx=out.getContext("2d");ctx.translate(out.width/2,out.height/2);ctx.rotate(r*Math.PI/180);ctx.drawImage(c,-c.width/2,-c.height/2);
@@ -86,7 +88,7 @@ async function renderActive(){
  if(!p){$("pageFrame").hidden=true;return}
  calculateZoom(p);const off=document.createElement("canvas");
  try{
-  await renderPage(sources.get(p.sourceId),p,off,pixelScale);
+  await renderPage(sources.get(p.sourceId),p,off,pixelScale,formEdits.filter(e=>e.sourceId===p.sourceId));
   if(version!==renderVersion||activeId!==p.id)return;
   const c=$("pdfCanvas");c.width=off.width;c.height=off.height;c.getContext("2d").drawImage(off,0,0);drawOverlay();updateSelection();
  }catch(err){if(version===renderVersion)toast(tr("Could not display page: ","Seite konnte nicht angezeigt werden: ")+err.message)}
@@ -125,7 +127,7 @@ async function importFiles(files,mode="open"){
    }catch(err){if(src)try{await src.view.destroy()}catch{}errors.push(file.name+": "+err.message)}
   }
   if(staged.length){
-   if(mode==="open"){for(const src of sources.values())src.view.destroy().catch(()=>{});sources.clear();assets.clear();thumbs.clear();pages=[];history.clear();selectedPages.clear();docName=files.length===1?files[0].name:tr("Merged document","Zusammengeführtes Dokument")}
+   if(mode==="open"){for(const src of sources.values())src.view.destroy().catch(()=>{});sources.clear();assets.clear();thumbs.clear();pages=[];formEdits=[];history.clear();selectedPages.clear();docName=files.length===1?files[0].name:tr("Merged document","Zusammengeführtes Dokument")}
    else record();
    addedSources.forEach(([id,src])=>sources.set(id,src));pages.push(...staged);activeId=staged[0].id;selectedId=null;downloaded=false;fitMode=true;setTool("select");
    if(!docName)docName=files.length===1?files[0].name:tr("Merged document","Zusammengeführtes Dokument");
@@ -298,6 +300,50 @@ function registerAsset(canvas){const id=uid("asset");assets.set(id,{image:canvas
 function pickImage(){if(active()&&!busy)$("imageInput").click()}
 $("imageBtn").onclick=$("quickImage").onclick=pickImage;
 $("imageInput").onchange=async e=>{const file=e.target.files[0];e.target.value="";if(!file)return;try{const id=registerAsset(await imageAsset(file));setTool("image");pendingAsset=id;status(toolMessage("image"))}catch(err){toast(err.message)}};
+let formSourceId=null,formInputs=[];
+function formValue(sourceId,field){const edit=formEdits.find(e=>e.sourceId===sourceId&&e.name===field.name);return edit?edit.value:field.value}
+function formElement(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node}
+function openForms(){
+ const p=active(),src=sources.get(p?.sourceId);formSourceId=p?.sourceId||null;formInputs=[];$("formFields").replaceChildren();$("formError").hidden=true;
+ const fields=src?.formFields||[];$("formSummary").textContent=fields.length?fields.length+" "+tr("fields in ","Felder in ")+src.name:src?.formError?tr("Form fields could not be read.","Formularfelder konnten nicht gelesen werden."):tr("No interactive fields detected. Scanned or printed forms can still be filled using the Text tool.","Keine interaktiven Felder erkannt. Gescannte oder gedruckte Formulare kannst du mit dem Textwerkzeug ausfüllen.");
+ for(const field of fields){
+  const row=formElement("div",undefined,"form-field"),label=formElement("label",field.name+(field.required?" *":""));
+  const value=formValue(formSourceId,field),id="form-input-"+formInputs.length;
+  row.append(label);
+  if(field.type==="unsupported"){row.append(formElement("p",tr("Unsupported field type","Nicht unterstützter Feldtyp"),"muted"));$("formFields").append(row);continue}
+  let input;
+  if(field.type==="checkbox"){input=formElement("input");input.type="checkbox";input.checked=!!value}
+  else if(field.type==="text"){input=formElement(field.multiline?"textarea":"input");if(!field.multiline)input.type=field.password?"password":"text";input.value=value||"";if(field.maxLength)input.maxLength=field.maxLength}
+  else if(field.editable&&!field.multi){input=formElement("input");input.type="text";input.value=value||"";const list=formElement("datalist");list.id=id+"-options";for(const option of field.options){const el=formElement("option");el.value=option;list.append(el)}input.setAttribute("list",list.id);row.append(list)}
+  else{input=formElement("select");input.multiple=!!field.multi;
+   if(!field.multi){const empty=formElement("option",tr("No selection","Keine Auswahl"));empty.value="";input.append(empty)}
+   for(const option of field.options){const el=formElement("option",option);el.value=option;el.selected=Array.isArray(value)?value.includes(option):value===option;input.append(el)}
+   if(!field.multi)input.value=value||"";
+  }
+  label.htmlFor=id;input.id=id;input.disabled=field.readOnly;row.append(input);
+  if(field.readOnly)row.append(formElement("small",tr("Read only","Schreibgeschützt"),"muted"));
+  formInputs.push({field,input});$("formFields").append(row);
+ }
+ $("applyForms").disabled=!fields.some(f=>!f.readOnly&&f.type!=="unsupported");$("formDialog").showModal();
+}
+$("formBtn").onclick=openForms;
+$("applyForms").onclick=()=>{
+ if(!formSourceId||busy)return;
+ try{
+  const changed=[];
+  for(const {field,input} of formInputs){
+   if(field.readOnly)continue;
+   const raw=field.type==="checkbox"?input.checked:field.multi?Array.from(input.selectedOptions,o=>o.value):input.value;
+   const value=normalizeValue(field,raw);
+   if(JSON.stringify(value)!==JSON.stringify(formValue(formSourceId,field)))changed.push({sourceId:formSourceId,name:field.name,value});
+  }
+  if(changed.length){
+   record();for(const edit of changed){formEdits=formEdits.filter(e=>e.sourceId!==edit.sourceId||e.name!==edit.name);formEdits.push(edit)}
+   thumbs.clear();refresh(true);toast(changed.length+" "+tr("form fields updated.","Formularfelder aktualisiert."));
+  }
+  $("formDialog").close();
+ }catch(err){$("formError").textContent=tr("Invalid form value: ","Ungültiger Formularwert: ")+err.message;$("formError").hidden=false}
+};
 let signMode="draw",signImage=null,signHasInk=false,signDrawing=false;
 const sign=$("signCanvas"),signCtx=sign.getContext("2d");
 function clearSignature(){signCtx.clearRect(0,0,sign.width,sign.height);signHasInk=false}
@@ -330,9 +376,15 @@ $("placeSignature").onclick=()=>{
  }catch(err){toast(err.message)}
 };
 for(const btn of document.querySelectorAll(".close-dialog"))btn.onclick=()=>btn.closest("dialog").close();
+function updateFormExportNote(){
+ const choice=$("onlySelected").checked?selectedOrActive():pages;
+ const has=choice.some(p=>sources.get(p.sourceId)?.formFields?.length),keep=canKeepForm(choice,sources);
+ $("formExportNote").hidden=!has;$("formExportNote").textContent=keep?tr("Interactive form fields will remain editable in the PDF.","Interaktive Formularfelder bleiben in der PDF bearbeitbar."):tr("For merged, reordered or extracted pages, form values are flattened into page content.","Bei zusammengeführten, umsortierten oder extrahierten Seiten werden Formularwerte fest in den Seiteninhalt übernommen.");
+}
+$("onlySelected").onchange=updateFormExportNote;
 function openExport(selected=false){
  if(!pages.length||busy)return;
- $("exportName").value=exportName((docName||"paperdesk").replace(/\.pdf$/i,"")+"-edited");$("onlySelected").checked=selected;$("onlySelected").disabled=!selectedPages.size&&!active();$("exportProgress").textContent="";$("exportDialog").showModal()
+ $("exportName").value=exportName((docName||"paperdesk").replace(/\.pdf$/i,"")+"-edited");$("onlySelected").checked=selected;$("onlySelected").disabled=!selectedPages.size&&!active();$("exportProgress").textContent="";updateFormExportNote();$("exportDialog").showModal()
 }
 $("exportBtn").onclick=()=>openExport(false);$("extractPage").onclick=()=>openExport(true);
 $("confirmExport").onclick=async()=>{
@@ -340,14 +392,14 @@ $("confirmExport").onclick=async()=>{
  if(!chosen.length){toast(tr("Select at least one page.","Wähle mindestens eine Seite."));return}
  setBusy(true);$("confirmExport").disabled=true;
  try{
-  const result=await createPDF(chosen,sources,assets,(n,total)=>{$("exportProgress").textContent=tr("Creating PDF: ","PDF wird erstellt: ")+n+" / "+total});
+  const result=await createPDF(chosen,sources,assets,(n,total)=>{$("exportProgress").textContent=tr("Creating PDF: ","PDF wird erstellt: ")+n+" / "+total},formEdits);
   const blob=new Blob([result],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=exportName($("exportName").value);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);
   if(chosen.length===pages.length)downloaded=true;$("exportDialog").close();toast(tr("PDF ready: ","PDF fertig: ")+chosen.length+" "+tr("pages","Seiten"));
  }catch(err){$("exportProgress").textContent=tr("Export failed: ","Export fehlgeschlagen: ")+err.message}
  finally{setBusy(false);$("confirmExport").disabled=false}
 };
-$("privacyBtn").onclick=()=>$("privacyDialog").showModal();
-$("langBtn").onclick=()=>{translate(language()==="en"?"de":"en");refresh(false);status(toolMessage(tool))};
+document.addEventListener("suite:privacy-details",()=>$("privacyDialog").showModal());
+document.addEventListener("suite:language",event=>{translate(event.detail);refresh(false);status(toolMessage(tool))});
 window.addEventListener("keydown",e=>{
  if(e.target.matches("input,textarea,select")||document.querySelector("dialog[open]"))return;
  const ctrl=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
@@ -358,4 +410,4 @@ window.addEventListener("keydown",e=>{
  if(e.key==="Escape")setTool("select");
 });
 window.addEventListener("beforeunload",e=>{if(pages.length&&!downloaded){e.preventDefault();e.returnValue=""}});
-translate("en");refresh(true);status(tr("Ready","Bereit"));
+translate(window.Suite?.language||"de");refresh(true);status(tr("Ready","Bereit"));
